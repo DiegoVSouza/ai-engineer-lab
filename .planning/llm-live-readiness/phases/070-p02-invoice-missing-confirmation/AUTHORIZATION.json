@@ -8,6 +8,7 @@
   "case_ids": ["invoice_missing-01"],
   "max_attempts": 1,
   "trials_per_case": 1,
+  "development_max_attempts": 77,
   "max_provider_calls": 1,
   "prior_cumulative_attempts": 76,
   "cumulative_development_max_attempts": 77,
