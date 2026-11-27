@@ -1,0 +1,1 @@
+command=uv run --project . --with pytest python -m pytest scripts/harness/test_live_free_account.py -q; exit_code=1; output=1 failed, 76 passed, 3 subtests; phase 070 campaign was not yet admitted by the root guard

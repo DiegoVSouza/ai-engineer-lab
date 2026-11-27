@@ -512,6 +512,42 @@ class AccountTests(unittest.TestCase):
         "holdout_funded": False, "confirmation_funded": False,
     }
 
+    P02_INVOICE_AUTH = ".planning/llm-live-readiness/phases/070-p02-invoice-missing-confirmation/AUTHORIZATION.json"
+    P02_INVOICE_GOOD = {
+        "authorization_id": "p02-invoice-missing-confirmation-070-v1",
+        "authority": "explicit_user_reply_continuation", "decision": "pode ampliar", "project": "p02",
+        "campaign": "p02-dev-v5-invoice-missing", "split": "development",
+        "case_ids": ["invoice_missing-01"], "max_attempts": 1, "trials_per_case": 1,
+        "development_max_attempts": 77, "prior_cumulative_attempts": 76,
+        "cumulative_development_max_attempts": 77, "max_provider_calls": 1,
+        "authorized_paid_spend_usd": "0.00", "owner_total_loss_cap_usd": "5.00",
+        "policy_requests": 310, "independent_review": "WAIVED_BY_OWNER",
+        "holdout_funded": False, "confirmation_funded": False,
+    }
+
+    def test_p02_invoice_confirmation_adds_exactly_one_call_to_explicit_77_cap(self):
+        account = self.p02_account()
+        campaign = "p02-dev-v5-invoice-missing"
+        with self.assertRaisesRegex(AccountBlocked, "protected_p02_allocation"):
+            self.reserve(account, "p02", campaign=campaign)
+        path = self.root / self.P02_INVOICE_AUTH
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(self.P02_INVOICE_GOOD))
+        if not (self.root / ".git").exists():
+            subprocess.run(["git", "init", "-q"], cwd=self.root, check=True)
+        subprocess.run(["git", "add", "--", self.P02_INVOICE_AUTH], cwd=self.root, check=True)
+        subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "-q", "-m", "invoice authorization"], cwd=self.root, check=True)
+        self.assertEqual(account._p02_campaigns().get(campaign), 1)
+        rows = [
+            {"project": "p02", "campaign": f"p02-dev-v{i}", "event": "completed"}
+            for i in (1, 2, 3) for _ in range(24)
+        ]
+        rows.extend({"project": "p02", "campaign": "p02-dev-v4-smoke", "event": "completed"} for _ in range(4))
+        account._check_p02_development_capacity(rows, campaign)
+        rows.append({"project": "p02", "campaign": campaign, "event": "completed"})
+        with self.assertRaisesRegex(AccountBlocked, "p02_development_allocation_exhausted"):
+            account._check_p02_development_capacity(rows, campaign)
+
     def test_p02_smoke_is_exactly_four_incremental_calls_after_existing_development_cap(self):
         account = self.p02_account()
         with self.assertRaisesRegex(AccountBlocked, "protected_p02_allocation"):

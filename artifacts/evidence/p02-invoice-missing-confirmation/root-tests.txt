@@ -1,0 +1,1 @@
+command=uv run --project . --with pytest python -m pytest scripts/harness/test_live_free_account.py -q; exit_code=0; output=77 passed, 3 subtests passed in 159.25s

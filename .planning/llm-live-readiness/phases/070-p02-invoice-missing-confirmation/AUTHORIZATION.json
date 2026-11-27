@@ -1,0 +1,23 @@
+{
+  "authorization_id": "p02-invoice-missing-confirmation-070-v1",
+  "authority": "explicit_user_reply_continuation",
+  "decision": "pode ampliar",
+  "project": "p02",
+  "campaign": "p02-dev-v5-invoice-missing",
+  "split": "development",
+  "case_ids": ["invoice_missing-01"],
+  "max_attempts": 1,
+  "trials_per_case": 1,
+  "max_provider_calls": 1,
+  "prior_cumulative_attempts": 76,
+  "cumulative_development_max_attempts": 77,
+  "authorized_paid_spend_usd": "0.00",
+  "owner_total_loss_cap_usd": "5.00",
+  "policy_requests": 310,
+  "independent_review": "WAIVED_BY_OWNER",
+  "holdout_funded": false,
+  "confirmation_funded": false,
+  "no_replay": true,
+  "stop_on_uncertainty": true,
+  "scope_note": "One live confirmation of the phase 067 missing-invoice correction. No other case, retry, holdout, or paid spend."
+}
