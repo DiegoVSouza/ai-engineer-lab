@@ -17,8 +17,10 @@ Against the Fly console, with the public demo accounts read from P07 `/api/statu
 
 ## Not verified by this run
 
-- **AI triage.** The test never presses "Analisar ticket". P05 on Fly runs `LLM_MODE=live`, so the triage scenario spends provider calls; it needs its own authorization.
+- **AI triage.** The test never presses "Analisar ticket". P05 on Fly runs `LLM_MODE=live` (lab `fly/p05/fly.toml`, since lab commit `86121f1`), so the triage scenario spends provider calls; it needs its own authorization.
 - **Tenant isolation and axe checks in production.** Covered by the other test in the same spec, not run on 2026-11-29.
+
+Earlier production run: `projects/p06/artifacts/evidence/status-reconcile/e2e-fly-head.txt` (P06 commit `cffd51e`, 2026-11-02) records 3 passed against Fly, including "agent and approver complete a refund, and tenants stay apart" (35.5 s): sign-in, axe checks, "Analisar ticket" until "aguarda aprovação", approval of 25,00 by `approver-a`, "Reembolso simulado registrado", and `agent-b` denied the ticket. That proves the triage path completed once on the Fly stack that day; it is not a quality measurement and does not show whether the provider or a deterministic fallback produced the proposal.
 - **Run visualization** (P07 `/api/runs/latest` view of the triage). Not exercised.
 - **Turnstile server-side verification.** Only the owner's action and the asleep→awake transition are recorded. `functions/api/demo/start.ts` is the only Pages path that starts machines and refuses without a valid `siteverify` (unit test "starts nothing when the challenge fails (SEC-001)"), but the owner can also start machines with `ops/fly/power.ps1`, so the log does not exclude that path.
 
