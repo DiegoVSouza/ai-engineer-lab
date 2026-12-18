@@ -1,0 +1,4 @@
+ Container supportops-guided-demo-idp-clients-run-faacdab8b6eb Creating
+ Container supportops-guided-demo-idp-clients-run-faacdab8b6eb Created
+Applied OIDC client supportops-web for http://localhost:48080
+Applied guided demo identity in tenant-demo

@@ -1,0 +1,1 @@
+ingested 13 chunks, sample searches returned [3, 3], cross-tenant leaks: 0

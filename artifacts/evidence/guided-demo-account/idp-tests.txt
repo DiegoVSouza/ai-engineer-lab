@@ -1,0 +1,14 @@
+test_client_stays_public_pkce_without_direct_grants (test_idp_clients.ClientDocument.test_client_stays_public_pkce_without_direct_grants) ... ok
+test_every_origin_gets_a_redirect_a_web_origin_and_a_logout_uri (test_idp_clients.ClientDocument.test_every_origin_gets_a_redirect_a_web_origin_and_a_logout_uri) ... ok
+test_no_wildcard_ever_reaches_the_document (test_idp_clients.ClientDocument.test_no_wildcard_ever_reaches_the_document) ... ok
+test_creates_a_scoped_account_then_adds_only_missing_roles (test_idp_clients.DemoAccount.test_creates_a_scoped_account_then_adds_only_missing_roles) ... ok
+test_refuses_a_user_editable_tenant_attribute (test_idp_clients.DemoAccount.test_refuses_a_user_editable_tenant_attribute) ... ok
+test_refuses_an_existing_demo_username_in_another_tenant (test_idp_clients.DemoAccount.test_refuses_an_existing_demo_username_in_another_tenant) ... ok
+test_several_origins_are_split_trimmed_and_deduplicated (test_idp_clients.OriginParsing.test_several_origins_are_split_trimmed_and_deduplicated) ... ok
+test_single_origin_keeps_working (test_idp_clients.OriginParsing.test_single_origin_keeps_working) ... ok
+test_unsafe_values_are_refused (test_idp_clients.OriginParsing.test_unsafe_values_are_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.002s
+
+OK

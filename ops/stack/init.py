@@ -31,6 +31,8 @@ else:
         'client_secret', 'agent_a', 'agent_b', 'approver_a', 'grafana',
         'jwt_secret', 'mcp_secret',
     )}
+if not credentials_file.exists() or 'demo' not in credentials:
+    credentials['demo'] = secrets.token_hex(24)
     write(credentials_file, json.dumps(credentials, indent=2) + '\n')
 
 issuer_base = os.environ.get('LAB_IDP_URL', 'https://localhost:38443').rstrip('/')

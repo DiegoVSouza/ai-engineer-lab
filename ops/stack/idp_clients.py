@@ -17,6 +17,9 @@ REALM = 'supportops'
 CLIENT_ID = 'supportops-web'
 SCOPES = ('ticket:read', 'ticket:write', 'task:read', 'task:write', 'triage:run',
           'refund:request', 'feedback:write', 'approval:decide', 'billing:read', 'crm:read')
+DEMO_USER = 'demo'
+DEMO_TENANT = 'tenant-demo'
+DEMO_ROLES = ('agent', 'approver', 'demo-visitor')
 
 
 def claim(name, config):
@@ -116,13 +119,50 @@ def apply_client(admin, origins):
         admin.call('PUT', f'/clients/{client}/optional-client-scopes/{quote(available[scope], safe="")}')
 
 
+def apply_demo_account(admin, password):
+    profile = admin.call('GET', '/users/profile')
+    attributes = profile.get('attributes', [])
+    tenant_attribute = next((attribute for attribute in attributes if attribute['name'] == 'tenant_id'), None)
+    if tenant_attribute is None:
+        tenant_attribute = {'name': 'tenant_id', 'permissions': {'view': ['admin'], 'edit': ['admin']}}
+        admin.call('PUT', '/users/profile', {**profile, 'attributes': [*attributes, tenant_attribute]})
+    elif tenant_attribute.get('permissions', {}).get('edit') != ['admin']:
+        raise RuntimeError('The tenant_id user profile attribute must be editable only by admins')
+
+    path = f'/users?username={DEMO_USER}&exact=true'
+    users = admin.call('GET', path)
+    if not users:
+        admin.call('POST', '/users', {
+            'username': DEMO_USER, 'enabled': True, 'emailVerified': True,
+            'email': 'demo@example.test', 'firstName': 'SupportOps', 'lastName': 'Demo',
+            'attributes': {'tenant_id': [DEMO_TENANT]},
+            'credentials': [{'type': 'password', 'value': password, 'temporary': False}],
+        })
+        users = admin.call('GET', path)
+    if len(users) != 1:
+        raise RuntimeError('Demo username does not uniquely identify the isolated demo tenant')
+    user_path = f"/users/{quote(users[0]['id'], safe='')}"
+    if admin.call('GET', user_path).get('attributes', {}).get('tenant_id') != [DEMO_TENANT]:
+        raise RuntimeError('Demo username does not belong to the isolated demo tenant')
+
+    roles = {role['name']: role for role in admin.call('GET', '/roles')}
+    if 'demo-visitor' not in roles:
+        admin.call('POST', '/roles', {'name': 'demo-visitor'})
+        roles['demo-visitor'] = admin.call('GET', '/roles/demo-visitor')
+    mapping = f'{user_path}/role-mappings/realm'
+    assigned = {role['name'] for role in admin.call('GET', mapping)}
+    additions = [roles[name] for name in DEMO_ROLES if name not in assigned]
+    if additions:
+        admin.call('POST', mapping, additions)
+
+
 def main():
     origins = parse_origins(os.environ['WEB_ORIGIN'])
     ca_file = os.environ.get('IDP_CA_FILE')
     context = ssl.create_default_context(cafile=ca_file) if ca_file else ssl.create_default_context()
     credentials_file = os.environ.get('IDP_CREDENTIALS_FILE')
-    password = (json.loads(Path(credentials_file).read_text())['keycloak_admin'] if credentials_file
-                else os.environ['IDP_ADMIN_PASSWORD'])
+    credentials = json.loads(Path(credentials_file).read_text()) if credentials_file else {}
+    password = credentials['keycloak_admin'] if credentials_file else os.environ['IDP_ADMIN_PASSWORD']
     deadline = time.monotonic() + 300
     while True:
         try:
@@ -135,6 +175,10 @@ def main():
             time.sleep(3)
     apply_client(admin, origins)
     print(f'Applied OIDC client {CLIENT_ID} for {", ".join(origins)}')
+    demo_password = credentials.get('demo') or os.environ.get('IDP_DEMO_PASSWORD')
+    if demo_password:
+        apply_demo_account(admin, demo_password)
+        print(f'Applied guided demo identity in {DEMO_TENANT}')
     return 0
 
 

@@ -187,6 +187,8 @@ def main():
         for label,key in [('Keycloak lab-admin','keycloak_admin'),('Grafana lab-admin','grafana'),
                           ('agent-a','agent_a'),('agent-b','agent_b'),('approver-a','approver_a')]:
             print(label+': '+CREDENTIALS[key])
+        if 'demo' in CREDENTIALS:
+            print('demo: '+CREDENTIALS['demo'])
     elif action=='ca':
         print(Path('/run/lab/ca.crt').read_text(),end='')
     elif action=='token':

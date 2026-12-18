@@ -1,0 +1,314 @@
+ Image supportops-lab-init:local Building
+ Image supportops-lab-web:local Building
+ Image supportops-lab-platform:local Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.49kB 0.0s done
+#1 DONE 0.0s
+
+#2 [secrets-init internal] load build definition from Dockerfile.init
+#2 transferring dockerfile: 228B done
+#2 DONE 0.0s
+
+#3 [web internal] load build definition from Dockerfile
+#3 transferring dockerfile: 783B 0.0s done
+#3 DONE 0.0s
+
+#4 [api internal] load build definition from Dockerfile
+#4 transferring dockerfile: 893B done
+#4 DONE 0.0s
+
+#5 [secrets-init internal] load metadata for docker.io/library/python:3.13.12-slim
+#5 DONE 0.1s
+
+#6 [web internal] load metadata for docker.io/library/node:24-alpine@sha256:8a32c8cf649a49915a66e81e7a609223c708d0adabf288ee3f4077d765542f85
+#6 DONE 0.1s
+
+#7 [web internal] load metadata for docker.io/nginxinc/nginx-unprivileged:1.29-alpine@sha256:0c79d56aee561a1d81c63f00eee5fb5fe29279560cdc55e91425133104c7fbe6
+#7 DONE 0.1s
+
+#8 [secrets-init internal] load .dockerignore
+#8 transferring context: 2B done
+#8 DONE 0.0s
+
+#9 [api internal] load .dockerignore
+#9 transferring context: 129B done
+#9 DONE 0.0s
+
+#10 [web internal] load .dockerignore
+#10 transferring context: 105B done
+#10 DONE 0.0s
+
+#11 [secrets-init internal] load build context
+#11 transferring context: 70B done
+#11 DONE 0.0s
+
+#12 [web internal] load build context
+#12 DONE 0.0s
+
+#13 [secrets-init 1/4] FROM docker.io/library/python:3.13.12-slim@sha256:f1927c75e81efd1e091dbd64b6c0ecaa5630b38635a3d1c04034ac636e1f94c8
+#13 resolve docker.io/library/python:3.13.12-slim@sha256:f1927c75e81efd1e091dbd64b6c0ecaa5630b38635a3d1c04034ac636e1f94c8 0.0s done
+#13 DONE 0.1s
+
+#14 [web stage-1 1/4] FROM docker.io/nginxinc/nginx-unprivileged:1.29-alpine@sha256:0c79d56aee561a1d81c63f00eee5fb5fe29279560cdc55e91425133104c7fbe6
+#14 resolve docker.io/nginxinc/nginx-unprivileged:1.29-alpine@sha256:0c79d56aee561a1d81c63f00eee5fb5fe29279560cdc55e91425133104c7fbe6
+#14 resolve docker.io/nginxinc/nginx-unprivileged:1.29-alpine@sha256:0c79d56aee561a1d81c63f00eee5fb5fe29279560cdc55e91425133104c7fbe6 0.1s done
+#14 DONE 0.1s
+
+#15 [secrets-init 3/4] RUN pip install --no-cache-dir -r /requirements-init.lock
+#15 CACHED
+
+#16 [secrets-init 2/4] COPY requirements-init.lock /requirements-init.lock
+#16 CACHED
+
+#17 [secrets-init 4/4] COPY init.py /init.py
+#17 CACHED
+
+#18 [api internal] load build context
+#18 transferring context: 10.70kB 0.0s done
+#18 DONE 0.0s
+
+#19 [api build  5/11] COPY artifacts/packages ./artifacts/packages
+#19 CACHED
+
+#20 [api build 11/11] RUN if [ "false" = "true" ]; then uv sync --locked --no-dev --extra live; else uv sync --locked --no-dev; fi
+#20 CACHED
+
+#21 [api build  8/11] COPY supportops_platform ./supportops_platform
+#21 CACHED
+
+#22 [api stage-1 3/5] RUN groupadd --gid 10001 app && useradd --uid 10001 --gid app --home /app app
+#22 CACHED
+
+#23 [api build  2/11] WORKDIR /app
+#23 CACHED
+
+#24 [api build  7/11] COPY scripts ./scripts
+#24 CACHED
+
+#25 [api build 10/11] COPY infra/logging ./logcfg
+#25 CACHED
+
+#26 [api build  4/11] COPY pyproject.toml uv.lock ./
+#26 CACHED
+
+#27 [api stage-1 4/5] COPY --from=build --chown=app:app /app /app
+#27 CACHED
+
+#28 [api build  3/11] RUN pip install --no-cache-dir uv==0.12.7
+#28 CACHED
+
+#29 [api build  9/11] COPY agent/prompts ./agent/prompts
+#29 CACHED
+
+#30 [api build  6/11] COPY migrations ./migrations
+#30 CACHED
+
+#31 [api stage-1 5/5] RUN mkdir -p /app/artifacts && chown app:app /app/artifacts
+#31 CACHED
+
+#32 [web build 1/7] FROM docker.io/library/node:24-alpine@sha256:8a32c8cf649a49915a66e81e7a609223c708d0adabf288ee3f4077d765542f85
+#32 resolve docker.io/library/node:24-alpine@sha256:8a32c8cf649a49915a66e81e7a609223c708d0adabf288ee3f4077d765542f85 0.1s done
+#32 DONE 0.1s
+
+#33 [api] exporting to image
+#33 exporting layers done
+#33 exporting manifest sha256:b2d1eb956abf5119951a98a3c7a91b4a22293cce0da11132657765736e545b99
+#33 ...
+
+#12 [web internal] load build context
+#12 transferring context: 67.53kB 0.0s done
+#12 DONE 0.1s
+
+#34 [web build 2/7] WORKDIR /app
+#34 CACHED
+
+#35 [web build 3/7] COPY package.json package-lock.json ./
+#35 CACHED
+
+#36 [web build 4/7] RUN npm ci --ignore-scripts
+#36 CACHED
+
+#37 [web build 5/7] COPY index.html tsconfig.json vite.config.ts ./
+#37 CACHED
+
+#33 [api] exporting to image
+#33 exporting manifest sha256:b2d1eb956abf5119951a98a3c7a91b4a22293cce0da11132657765736e545b99 0.1s done
+#33 exporting config sha256:61f56f15d0ac6a4cbe0865d654fc3473aacf12df80e2c4e0966a32755667967d
+#33 exporting config sha256:61f56f15d0ac6a4cbe0865d654fc3473aacf12df80e2c4e0966a32755667967d 0.1s done
+#33 exporting attestation manifest sha256:e6df6000d60bf67f3f139e4321e7f61d254f3069853842ec3a770da2e37e09cf
+#33 ...
+
+#38 [secrets-init] exporting to image
+#38 exporting layers done
+#38 exporting manifest sha256:2a7d71d19975ebf6114cc3ad6a5408fa898ad494fd6645d520c1c690863299ea done
+#38 exporting config sha256:f71f991d87ffbebbbf46fd86bd8e88d50f942fb7651bb39072a0edd2bf29ef12 0.0s done
+#38 exporting attestation manifest sha256:a2c59ce61f51811f4cd54bcc5ccfe601e8ada2476fb25722e4779eb769641b86 0.1s done
+#38 exporting manifest list sha256:25c31e40926c1555c246df55c780e9d557c8f7e5d1a0da593b7bd2238e334df5 0.1s done
+#38 naming to docker.io/library/supportops-lab-init:local done
+#38 unpacking to docker.io/library/supportops-lab-init:local 0.0s done
+#38 DONE 0.4s
+
+#33 [api] exporting to image
+#33 exporting attestation manifest sha256:e6df6000d60bf67f3f139e4321e7f61d254f3069853842ec3a770da2e37e09cf 0.0s done
+#33 exporting manifest list sha256:d87ed99e6b0f31762f7edc0f2d77089c3a3390a677e18ac427a01b2cda7dddf5 0.1s done
+#33 naming to docker.io/library/supportops-lab-platform:local
+#33 naming to docker.io/library/supportops-lab-platform:local 0.0s done
+#33 unpacking to docker.io/library/supportops-lab-platform:local 0.0s done
+#33 DONE 0.6s
+
+#39 [web build 6/7] COPY src ./src
+#39 ...
+
+#40 [secrets-init] resolving provenance for metadata file
+#40 DONE 0.0s
+
+#41 [api] resolving provenance for metadata file
+#41 DONE 0.0s
+
+#39 [web build 6/7] COPY src ./src
+#39 DONE 1.8s
+
+#42 [web build 7/7] RUN npx vite build
+#42 3.463 vite v8.3.5 building client environment for production...
+#42 3.517 transforming...
+#42 3.769 ✓ 35 modules transformed.
+#42 3.923 rendering chunks...
+#42 4.100 computing gzip size...
+#42 4.108 dist/index.html                   0.59 kB │ gzip:   0.35 kB
+#42 4.108 dist/assets/index-BzHRHJ7G.css    8.73 kB │ gzip:   2.46 kB
+#42 4.108 dist/assets/index-BkN_wyF5.js   336.95 kB │ gzip: 100.81 kB
+#42 4.108
+#42 4.109 ✓ built in 638ms
+#42 DONE 4.9s
+
+#43 [web stage-1 2/4] COPY nginx/default.conf.template /etc/nginx/templates/default.conf.template
+#43 CACHED
+
+#44 [web stage-1 3/4] COPY nginx/config.json.template /etc/nginx/templates/config.json.template
+#44 CACHED
+
+#45 [web stage-1 4/4] COPY --from=build /app/dist /usr/share/nginx/html
+#45 DONE 0.2s
+
+#46 [web] exporting to image
+#46 exporting layers 0.1s done
+#46 exporting manifest sha256:9b30a12ad9a91e6df22dedeae61d2b4af4e1c81b902746d88a745394a76f5947 0.0s done
+#46 exporting config sha256:4f6d6087284bd9c9a2e0b48a79f6b3e796bd0ad1652e60286f2791eef058867a 0.0s done
+#46 exporting attestation manifest sha256:22cfcb092eafc051916571137076511f9013743de6f2d118443a38d402e828e8 0.0s done
+#46 exporting manifest list sha256:6007782042e34c60ac52b9c9ddc88ce7e0aeda4eb3eb0a0cdd94a08346a0c087
+#46 exporting manifest list sha256:6007782042e34c60ac52b9c9ddc88ce7e0aeda4eb3eb0a0cdd94a08346a0c087 0.0s done
+#46 naming to docker.io/library/supportops-lab-web:local done
+#46 unpacking to docker.io/library/supportops-lab-web:local 0.0s done
+#46 DONE 0.4s
+
+#47 [web] resolving provenance for metadata file
+#47 DONE 0.0s
+ Image supportops-lab-web:local Built
+ Image supportops-lab-init:local Built
+ Image supportops-lab-platform:local Built
+ Volume supportops-guided-demo_grafana-secrets Creating
+ Volume supportops-guided-demo_p04-secrets Creating
+ Volume supportops-guided-demo_db-secrets Creating
+ Volume supportops-guided-demo_db-secrets Creating
+ Volume supportops-guided-demo_postgres-data Creating
+ Volume supportops-guided-demo_redis-data Creating
+ Volume supportops-guided-demo_grafana-secrets Creating
+ Volume supportops-guided-demo_p04-secrets Creating
+ Volume supportops-guided-demo_p05-secrets Creating
+ Volume supportops-guided-demo_operator-secrets Creating
+ Network supportops-guided-demo_default Creating
+ Volume supportops-guided-demo_postgres-data Creating
+ Volume supportops-guided-demo_graph-data Creating
+ Volume supportops-guided-demo_redis-data Creating
+ Volume supportops-guided-demo_graph-data Creating
+ Volume supportops-guided-demo_keycloak-secrets Creating
+ Volume supportops-guided-demo_keycloak-secrets Creating
+ Volume supportops-guided-demo_operator-secrets Creating
+ Network supportops-guided-demo_default Creating
+ Volume supportops-guided-demo_p05-secrets Creating
+ Volume supportops-guided-demo_db-secrets Created
+ Volume supportops-guided-demo_db-secrets Created
+ Volume supportops-guided-demo_p04-secrets Created
+ Volume supportops-guided-demo_p04-secrets Created
+ Volume supportops-guided-demo_grafana-secrets Created
+ Volume supportops-guided-demo_grafana-secrets Created
+ Volume supportops-guided-demo_p05-secrets Created
+ Volume supportops-guided-demo_p05-secrets Created
+ Volume supportops-guided-demo_postgres-data Created
+ Volume supportops-guided-demo_postgres-data Created
+ Volume supportops-guided-demo_redis-data Created
+ Volume supportops-guided-demo_redis-data Created
+ Volume supportops-guided-demo_keycloak-secrets Created
+ Volume supportops-guided-demo_keycloak-secrets Created
+ Volume supportops-guided-demo_graph-data Created
+ Volume supportops-guided-demo_graph-data Created
+ Volume supportops-guided-demo_operator-secrets Created
+ Volume supportops-guided-demo_operator-secrets Created
+ Network supportops-guided-demo_default Created
+ Network supportops-guided-demo_default Created
+ Container supportops-guided-demo-packages-1 Creating
+ Container supportops-guided-demo-secrets-init-1 Creating
+ Container supportops-guided-demo-redis-1 Creating
+ Container supportops-guided-demo-packages-1 Created
+ Container supportops-guided-demo-redis-1 Created
+ Container supportops-guided-demo-secrets-init-1 Created
+ Container supportops-guided-demo-postgres-1 Creating
+ Container supportops-guided-demo-postgres-1 Created
+ Container supportops-guided-demo-keycloak-1 Creating
+ Container supportops-guided-demo-keycloak-1 Created
+ Container supportops-guided-demo-mcp-1 Creating
+ Container supportops-guided-demo-api-1 Creating
+ Container supportops-guided-demo-idp-clients-1 Creating
+ Container supportops-guided-demo-idp-clients-1 Created
+ Container supportops-guided-demo-mcp-1 Created
+ Container supportops-guided-demo-api-1 Created
+ Container supportops-guided-demo-worker-1 Creating
+ Container supportops-guided-demo-web-1 Creating
+ Container supportops-guided-demo-web-1 Created
+ Container supportops-guided-demo-worker-1 Created
+ Container supportops-guided-demo-packages-1 Starting
+ Container supportops-guided-demo-redis-1 Starting
+ Container supportops-guided-demo-secrets-init-1 Starting
+ Container supportops-guided-demo-packages-1 Started
+ Container supportops-guided-demo-redis-1 Started
+ Container supportops-guided-demo-secrets-init-1 Started
+ Container supportops-guided-demo-secrets-init-1 Waiting
+ Container supportops-guided-demo-secrets-init-1 Exited
+ Container supportops-guided-demo-postgres-1 Starting
+ Container supportops-guided-demo-postgres-1 Started
+ Container supportops-guided-demo-postgres-1 Waiting
+ Container supportops-guided-demo-postgres-1 Healthy
+ Container supportops-guided-demo-keycloak-1 Starting
+ Container supportops-guided-demo-keycloak-1 Started
+ Container supportops-guided-demo-keycloak-1 Waiting
+ Container supportops-guided-demo-keycloak-1 Waiting
+ Container supportops-guided-demo-secrets-init-1 Waiting
+ Container supportops-guided-demo-packages-1 Waiting
+ Container supportops-guided-demo-postgres-1 Waiting
+ Container supportops-guided-demo-redis-1 Waiting
+ Container supportops-guided-demo-keycloak-1 Waiting
+ Container supportops-guided-demo-packages-1 Exited
+ Container supportops-guided-demo-redis-1 Healthy
+ Container supportops-guided-demo-postgres-1 Healthy
+ Container supportops-guided-demo-secrets-init-1 Exited
+ Container supportops-guided-demo-keycloak-1 Healthy
+ Container supportops-guided-demo-keycloak-1 Healthy
+ Container supportops-guided-demo-idp-clients-1 Starting
+ Container supportops-guided-demo-api-1 Starting
+ Container supportops-guided-demo-keycloak-1 Healthy
+ Container supportops-guided-demo-mcp-1 Starting
+ Container supportops-guided-demo-idp-clients-1 Started
+ Container supportops-guided-demo-api-1 Started
+ Container supportops-guided-demo-idp-clients-1 Waiting
+ Container supportops-guided-demo-api-1 Waiting
+ Container supportops-guided-demo-mcp-1 Started
+ Container supportops-guided-demo-api-1 Waiting
+ Container supportops-guided-demo-mcp-1 Waiting
+ Container supportops-guided-demo-idp-clients-1 Exited
+ Container supportops-guided-demo-api-1 Healthy
+ Container supportops-guided-demo-web-1 Starting
+ Container supportops-guided-demo-web-1 Started
+ Container supportops-guided-demo-mcp-1 Healthy
+ Container supportops-guided-demo-api-1 Healthy
+ Container supportops-guided-demo-worker-1 Starting
+ Container supportops-guided-demo-worker-1 Started
