@@ -1,0 +1,92 @@
+{
+ "services": {
+  "unknown_service:python": {
+   "traces": 18,
+   "spans": 28,
+   "top_operations": [
+    [
+     "supportops.api.request",
+     9
+    ],
+    [
+     "fastapi.dependencies",
+     5
+    ],
+    [
+     "GET /openapi.json",
+     4
+    ],
+    [
+     "POST /tasks",
+     3
+    ],
+    [
+     "GET /tasks/{task_id}",
+     2
+    ],
+    [
+     "fastapi.endpoint",
+     2
+    ],
+    [
+     "fastapi.serialization",
+     2
+    ],
+    [
+     "supportops.worker.process",
+     1
+    ]
+   ]
+  },
+  "supportops-async-worker": {
+   "traces": 1,
+   "spans": 5,
+   "top_operations": [
+    [
+     "fastapi.dependencies",
+     1
+    ],
+    [
+     "supportops.worker.process",
+     1
+    ],
+    [
+     "supportops.api.request",
+     1
+    ],
+    [
+     "fastapi.endpoint",
+     1
+    ],
+    [
+     "fastapi.serialization",
+     1
+    ]
+   ]
+  }
+ },
+ "hits": [],
+ "keys": {
+  "otel.scope.name": 33,
+  "supportops.http.method": 10,
+  "supportops.http.status_code": 10,
+  "span.kind": 33,
+  "otel.scope.version": 21,
+  "http.request.method": 9,
+  "http.response.status_code": 9,
+  "http.route": 9,
+  "network.protocol.version": 9,
+  "server.address": 9,
+  "server.port": 9,
+  "url.path": 9,
+  "url.scheme": 9,
+  "code.function.name": 12,
+  "supportops.error.category": 2,
+  "supportops.worker.attempt": 2,
+  "otel.status_code": 2,
+  "error": 2
+ },
+ "log_keys": {},
+ "error_spans": 2,
+ "exception_message_values": 0
+}

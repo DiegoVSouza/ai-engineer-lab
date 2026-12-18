@@ -1,0 +1,9 @@
+utc 2026-12-18T10:28:02Z
+GET /openapi.json 200 0.45s
+POST /tasks no token 401
+POST /tasks wrong token 401
+POST /tasks with token (fail_step=triage) 202
+task_id 8fa334bf-6f70-4703-b4b8-59ec74c330f7
+GET task no token 401
+GET task with token 200 status failed
+exit=0

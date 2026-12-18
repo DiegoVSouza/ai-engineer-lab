@@ -1,0 +1,4 @@
+Starting supportops-lab-jaeger/app
+83d59dfd799058 has been started
+Waiting up to 5m0s for machine 83d59dfd799058 to reach "started"...
+Machine 83d59dfd799058 reached state "started"
