@@ -23,7 +23,7 @@ if ($Action -eq "Prepare") {
     @(
       "POSTGRES_SUPERUSER_PASSWORD", "P04_DB_PASSWORD", "P05_DB_PASSWORD", "KEYCLOAK_DB_PASSWORD",
       "REDIS_PASSWORD", "KEYCLOAK_ADMIN_PASSWORD", "SUPPORTOPS_CLIENT_SECRET",
-      "AGENT_A_PASSWORD", "AGENT_B_PASSWORD", "APPROVER_PASSWORD", "P05_JWT_SECRET", "MCP_SIGNING_SECRET"
+      "AGENT_A_PASSWORD", "AGENT_B_PASSWORD", "APPROVER_PASSWORD", "P05_JWT_SECRET", "MCP_SIGNING_SECRET", "P04_API_TOKEN"
     ) | ForEach-Object { $values[$_] = New-Secret }
     $values | ConvertTo-Json | Set-Content -Encoding utf8NoBOM $secretPath
     @(
@@ -41,7 +41,14 @@ if ($Action -eq "Prepare") {
       "Change these demo credentials after first use."
     ) | Set-Content -Encoding utf8NoBOM $credentialPath
   }
-  Write-Output "Created private Fly secrets and demo credentials in the local checkpoint directory. Values were not printed."
+  # Keys added after the first Prepare are filled into an existing file without changing the others.
+  $current = Get-Content -Raw $secretPath | ConvertFrom-Json -AsHashtable
+  $added = @()
+  foreach ($key in @("P04_API_TOKEN")) {
+    if (-not $current.ContainsKey($key)) { $current[$key] = New-Secret; $added += $key }
+  }
+  if ($added.Count -gt 0) { $current | ConvertTo-Json | Set-Content -Encoding utf8NoBOM $secretPath }
+  Write-Output "Created private Fly secrets and demo credentials in the local checkpoint directory. Added keys: $($added -join ', '). Values were not printed."
   exit 0
 }
 
@@ -76,6 +83,7 @@ $apps = [ordered]@{
     P04_REDIS_URL = $p04Redis
     AWS_ACCESS_KEY_ID = "localstack"
     AWS_SECRET_ACCESS_KEY = "localstack"
+    P04_API_TOKEN = $values.P04_API_TOKEN
   }
   "supportops-lab-p05" = @{
     P05_POSTGRES_DSN = $p05Dsn

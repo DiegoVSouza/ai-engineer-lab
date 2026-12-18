@@ -1,0 +1,1 @@
+Created private Fly secrets and demo credentials in the local checkpoint directory. Added keys: P04_API_TOKEN. Values were not printed.

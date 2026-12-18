@@ -31,6 +31,7 @@ primary_region = "iad"
 [env]
   PYTHONPATH = "/app/logcfg"
   LLM_MODE = "fake"
+  P04_REQUIRE_API_TOKEN = "1"
   AWS_REGION = "us-east-1"
   AWS_ENDPOINT_URL = "http://supportops-lab-sns.flycast:4566"
   P04_QUEUE_NAME = "supportops-p04-tasks"
