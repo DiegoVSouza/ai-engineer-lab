@@ -1,0 +1,10 @@
+Portfolio status HTTP 200 with one matching demo account
+Public Keycloak login passed and both console destinations are available
+Submitting one live demo analysis
+{"task":"6c65c25a-1aa0-475c-927f-8c3584fe3ddb","state":"queued"}
+{"task":"6c65c25a-1aa0-475c-927f-8c3584fe3ddb","state":"queued","error":null}
+{"task":"6c65c25a-1aa0-475c-927f-8c3584fe3ddb","state":"running","error":null}
+{"task":"6c65c25a-1aa0-475c-927f-8c3584fe3ddb","state":"needs_approval","error":null,"approval":"pending","model_calls":4,"sources":3}
+{"task":"6c65c25a-1aa0-475c-927f-8c3584fe3ddb","state":"queued","error":null,"approval":"pending","model_calls":4,"sources":3}
+{"task":"6c65c25a-1aa0-475c-927f-8c3584fe3ddb","state":"succeeded","error":null,"approval":"approved","model_calls":4,"sources":3,"refund_cents":2500}
+The refund was simulated and confirmed in the original session

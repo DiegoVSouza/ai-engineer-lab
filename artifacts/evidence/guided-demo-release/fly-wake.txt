@@ -1,0 +1,16 @@
+82d69df0799d98 has been started
+Waiting up to 45s for machine 82d69df0799d98 to reach "started"...
+Machine 82d69df0799d98 reached state "started"
+supportops-lab-redis is started
+2870421c554548 has been started
+Waiting up to 45s for machine 2870421c554548 to reach "started"...
+Machine 2870421c554548 reached state "started"
+supportops-lab-mcp is started
+8111936b990258 has been started
+Waiting up to 45s for machine 8111936b990258 to reach "started"...
+Machine 8111936b990258 reached state "started"
+supportops-lab-p05 is started
+8ed9102b21dd48 has been started
+Waiting up to 45s for machine 8ed9102b21dd48 to reach "started"...
+Machine 8ed9102b21dd48 reached state "started"
+supportops-lab-web is started

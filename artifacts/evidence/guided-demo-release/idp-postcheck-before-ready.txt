@@ -1,0 +1,3 @@
+Temporary machines remaining: 0
+Public OIDC discovery HTTP 503
+Public Admin API HTTP 503

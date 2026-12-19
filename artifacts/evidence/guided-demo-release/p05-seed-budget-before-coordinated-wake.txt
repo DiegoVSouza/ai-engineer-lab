@@ -1,0 +1,2 @@
+Error: machine 8111936b990258 in app supportops-lab-p05 is stopped. Start it with `fly machine start 8111936b990258 -a supportops-lab-p05`.
+Wait with `fly machine wait 8111936b990258 -a supportops-lab-p05 --state started`. Retry your original command with --machine 8111936b990258.

@@ -1,0 +1,32 @@
+Searching for image 'quay.io/keycloak/keycloak:26.8.1' remotely...
+image found: img_0lq7479qm7qyv6x3
+Image: quay.io/keycloak/keycloak:26.8.1@sha256:de6ed510b59cfcd25f129ba4118696fa10d4165eee921a8d846178b6d35d30f7
+Image size: 265 MB
+
+Success! A Machine has been successfully launched in app supportops-lab-idp
+ Machine ID: d891d0d6f37598
+ Version: 01MA5MZKBN2KY80VFQJVPVVKR3
+ State: created
+
+ Attempting to start machine...
+
+Machine started, you can connect via the following private ip
+  fdaa:24:282a:a7b:410:6b3c:9327:2
+Maintenance machine d891d0d6f37598 has no Fly services
+Applied dedicated demo account in tenant-demo over private tunnel
+Sending kill signal to machine d891d0d6f37598...
+Error: machine d891d0d6f37598 did not stop within the wait timeout: failed to wait for VM d891d0d6f37598 in [stopped] state: not_found: machine not found (Request ID: 01MA5N1B28HJ7YF62YK6VFZVPB-gru)
+Traceback (most recent call last):
+  File "C:\estudo\Golpe\lab\.tmp\guided-demo-release\provision_identity.py", line 88, in <module>
+    provision()
+    ~~~~~~~~~^^
+  File "C:\estudo\Golpe\lab\.tmp\guided-demo-release\provision_identity.py", line 78, in provision
+    fly("machine", "stop", machine["id"], "--app", APP, "--wait-timeout", "45s")
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\estudo\Golpe\lab\.tmp\guided-demo-release\provision_identity.py", line 22, in fly
+    return subprocess.run(command, cwd=ROOT, text=True, check=True, capture_output=capture)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dvsdi\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['fly.exe', 'machine', 'stop', 'd891d0d6f37598', '--app', 'supportops-lab-idp', '--wait-timeout', '45s']' returned non-zero exit status 1.

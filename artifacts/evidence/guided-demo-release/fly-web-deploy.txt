@@ -1,0 +1,127 @@
+==> Verifying app config
+--> Verified app config
+Validating C:\estudo\Golpe\lab\.tmp\guided-demo-release\p06\fly-web.toml
+✓ Configuration is valid
+==> Building image
+Setting up a Depot builder...
+==> Building image with Depot
+--> build:
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 783B 0.2s
+#1 transferring dockerfile: 783B 0.2s done
+#1 DONE 0.2s
+
+#2 [internal] load metadata for docker.io/library/node:24-alpine@sha256:8a32c8cf649a49915a66e81e7a609223c708d0adabf288ee3f4077d765542f85
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/nginxinc/nginx-unprivileged:1.29-alpine@sha256:0c79d56aee561a1d81c63f00eee5fb5fe29279560cdc55e91425133104c7fbe6
+#3 DONE 0.7s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 105B 0.2s done
+#4 DONE 0.2s
+
+#5 [build 1/7] FROM docker.io/library/node:24-alpine@sha256:8a32c8cf649a49915a66e81e7a609223c708d0adabf288ee3f4077d765542f85
+#5 resolve docker.io/library/node:24-alpine@sha256:8a32c8cf649a49915a66e81e7a609223c708d0adabf288ee3f4077d765542f85 done
+#5 DONE 0.0s
+
+#6 [stage-1 1/4] FROM docker.io/nginxinc/nginx-unprivileged:1.29-alpine@sha256:0c79d56aee561a1d81c63f00eee5fb5fe29279560cdc55e91425133104c7fbe6
+#6 resolve docker.io/nginxinc/nginx-unprivileged:1.29-alpine@sha256:0c79d56aee561a1d81c63f00eee5fb5fe29279560cdc55e91425133104c7fbe6 done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 267.98kB 0.5s done
+#7 DONE 0.5s
+
+#8 [build 3/7] COPY package.json package-lock.json ./
+#8 CACHED
+
+#9 [build 4/7] RUN npm ci --ignore-scripts
+#9 CACHED
+
+#10 [build 2/7] WORKDIR /app
+#10 CACHED
+
+#11 [build 5/7] COPY index.html tsconfig.json vite.config.ts ./
+#11 CACHED
+
+#12 [build 6/7] COPY src ./src
+#12 DONE 0.0s
+
+#13 [build 7/7] RUN npx vite build
+#13 1.384 vite v8.3.5 building client environment for production...
+#13 1.410 transforming...
+#13 1.524 ✓ 35 modules transformed.
+#13 1.594 rendering chunks...
+#13 1.679 computing gzip size...
+#13 1.686 dist/index.html                   0.59 kB │ gzip:   0.35 kB
+#13 1.686 dist/assets/index-BzHRHJ7G.css    8.73 kB │ gzip:   2.46 kB
+#13 1.686 dist/assets/index-CR9iUNc1.js   337.25 kB │ gzip: 100.92 kB
+#13 1.686
+#13 1.687 ✓ built in 300ms
+#13 DONE 1.7s
+
+#14 [stage-1 2/4] COPY nginx/default.conf.template /etc/nginx/templates/default.conf.template
+#14 CACHED
+
+#15 [stage-1 3/4] COPY nginx/config.json.template /etc/nginx/templates/config.json.template
+#15 CACHED
+
+#16 [stage-1 4/4] COPY --from=build /app/dist /usr/share/nginx/html
+#16 DONE 0.0s
+
+#17 exporting to image
+#17 exporting layers 0.0s done
+#17 exporting manifest sha256:eb2c817d4f69f288d0fcae8de0795075f00500f3a77c6db47acf7bcf9a3da992 done
+#17 exporting config sha256:8caca3790930f2a5bda95749727abb42e77200b32cd824037373087121fdd68a done
+#17 pushing layers for registry.fly.io/supportops-lab-web:deployment-01MA5N62GYNRPNNBE1Z3362M8N@sha256:eb2c817d4f69f288d0fcae8de0795075f00500f3a77c6db47acf7bcf9a3da992
+#17 pushing layer sha256:8caca3790930f2a5bda95749727abb42e77200b32cd824037373087121fdd68a
+#17 pushing layer sha256:676f51e9598e0d3f02722bc3d0a796fbf9684440b0a4885082967352ef9c19f5
+#17 pushing layer sha256:b5e70a4f74038b4b2c370625ae4e7d607d94f0694803e79e10a0a6c7f576c4e6
+#17 pushing layer sha256:4b0509c947003be1323a5a38977845d73b4980e37144df3290035d51059ccb48
+#17 pushing layer sha256:44e5243b97add99d4944cad432819d015305532fc968f59a25d2d2eb7c82362b
+#17 pushing layer sha256:cf9efbd317e95cff771ddc0192216f1415e2d85ffe6912a04cb064d3f5c43125
+#17 pushing layer sha256:a35176530681b141789f73d805b50ae3f40ccb3895fda984faa3c48502ae2781
+#17 pushing layer sha256:70eb83dc55112f5c763f669094cc9019f900b51cb5b45431e4988e133d4de852
+#17 pushing layer sha256:bb7f9d8c259d2e0b9002157a3ea23b8247a946c8900889b37f7d4ed0578a0d2f
+#17 pushing layer sha256:561b02026b0eb29ab86e6b148d28a513083a79ea00af47d677585dcff54a22df
+#17 pushing layer sha256:ba47b9b991df7a0b94d22ed989b3544b0ee6d584e77eb1f533e597733802b588
+#17 pushing layer sha256:8ab637fc72ed54c87677c98af3d9afa3bae1d9bd8bc921a42c1ccc8338323f4f
+#17 pushing layer sha256:0288df6a6ad035ef7058e9d8661b4bb7c11fa94ed6d43eec81da9d80a6cf9eb6
+#17 pushing layer sha256:70eb83dc55112f5c763f669094cc9019f900b51cb5b45431e4988e133d4de852 0.5s done
+#17 pushing layer sha256:44e5243b97add99d4944cad432819d015305532fc968f59a25d2d2eb7c82362b 0.6s done
+#17 pushing layer sha256:a35176530681b141789f73d805b50ae3f40ccb3895fda984faa3c48502ae2781 0.6s done
+#17 pushing layer sha256:ba47b9b991df7a0b94d22ed989b3544b0ee6d584e77eb1f533e597733802b588 0.6s done
+#17 pushing layer sha256:0288df6a6ad035ef7058e9d8661b4bb7c11fa94ed6d43eec81da9d80a6cf9eb6 0.6s done
+#17 pushing layer sha256:b5e70a4f74038b4b2c370625ae4e7d607d94f0694803e79e10a0a6c7f576c4e6 0.7s done
+#17 pushing layer sha256:4b0509c947003be1323a5a38977845d73b4980e37144df3290035d51059ccb48 0.8s done
+#17 pushing layer sha256:cf9efbd317e95cff771ddc0192216f1415e2d85ffe6912a04cb064d3f5c43125 0.8s done
+#17 pushing layer sha256:8ab637fc72ed54c87677c98af3d9afa3bae1d9bd8bc921a42c1ccc8338323f4f 0.9s done
+#17 pushing layer sha256:bb7f9d8c259d2e0b9002157a3ea23b8247a946c8900889b37f7d4ed0578a0d2f 1.0s done
+#17 pushing layer sha256:561b02026b0eb29ab86e6b148d28a513083a79ea00af47d677585dcff54a22df 0.9s done
+#17 pushing layer sha256:8caca3790930f2a5bda95749727abb42e77200b32cd824037373087121fdd68a 11.5s done
+#17 pushing layers for registry.fly.io/supportops-lab-web:deployment-01MA5N62GYNRPNNBE1Z3362M8N@sha256:eb2c817d4f69f288d0fcae8de0795075f00500f3a77c6db47acf7bcf9a3da992 12.0s done
+#17 pushing layer sha256:676f51e9598e0d3f02722bc3d0a796fbf9684440b0a4885082967352ef9c19f5 12.0s done
+#17 pushing manifest for registry.fly.io/supportops-lab-web:deployment-01MA5N62GYNRPNNBE1Z3362M8N@sha256:eb2c817d4f69f288d0fcae8de0795075f00500f3a77c6db47acf7bcf9a3da992
+#17 pushing manifest for registry.fly.io/supportops-lab-web:deployment-01MA5N62GYNRPNNBE1Z3362M8N@sha256:eb2c817d4f69f288d0fcae8de0795075f00500f3a77c6db47acf7bcf9a3da992 3.6s done
+#17 DONE 15.7s
+--> Build Summary:
+--> Building image done
+image: registry.fly.io/supportops-lab-web:deployment-01MA5N62GYNRPNNBE1Z3362M8N
+
+Watch your deployment at https://fly.io/apps/supportops-lab-web/monitoring
+
+image size: 20 MB
+Updating existing machines in 'supportops-lab-web' with rolling strategy
+> Acquiring lease for 8ed9102b21dd48
+> Acquired lease for 8ed9102b21dd48
+> Updating machine config for 8ed9102b21dd48
+> Updating 8ed9102b21dd48 [app]
+> Updated machine config for 8ed9102b21dd48
+✔ Machine 8ed9102b21dd48 is now in a good state
+> Clearing lease for 8ed9102b21dd48
+✔ Cleared lease for 8ed9102b21dd48
+Checking DNS configuration for supportops-lab-web.fly.dev
+✓ DNS configuration verified
+
+Visit your newly deployed app at https://supportops-lab-web.fly.dev/

@@ -1,0 +1,7 @@
+Wake requested or already started for supportops-lab-db
+Wake requested or already started for supportops-lab-redis
+Wake requested or already started for supportops-lab-idp
+Wake requested or already started for supportops-lab-mcp
+Wake requested or already started for supportops-lab-p05
+Wake requested or already started for supportops-lab-web
+Public status returned HTTP 200, awake, one matching demo account

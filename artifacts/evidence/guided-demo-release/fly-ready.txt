@@ -1,0 +1,9 @@
+Wake requested or already started for supportops-lab-db
+Wake requested or already started for supportops-lab-redis
+Wake requested or already started for supportops-lab-idp
+Wake requested or already started for supportops-lab-mcp
+Wake requested or already started for supportops-lab-p05
+Wake requested or already started for supportops-lab-web
+HTTP 200 https://supportops-lab-p05.fly.dev/readyz
+HTTP 200 https://supportops-lab-web.fly.dev/readyz
+HTTP 200 https://supportops-lab-idp.fly.dev/realms/supportops/.well-known/openid-configuration
