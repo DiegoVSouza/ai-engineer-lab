@@ -734,6 +734,7 @@ class SharedAccount:
     P05_HOLDOUT_AUTHORIZATION = ".planning/llm-live-readiness/phases/061-p05-holdout-campaign/AUTHORIZATION.json"
     P05_CONFIRMATION_AUTHORIZATION = ".planning/llm-live-readiness/phases/071-p05-confirmation-campaign/AUTHORIZATION.json"
     P05_CONFIRMATION_V2_AUTHORIZATION = ".planning/llm-live-readiness/phases/072-p05-confirmation-campaign-v2/AUTHORIZATION.json"
+    P05_CONFIRMATION_V3_AUTHORIZATION = ".planning/llm-live-readiness/phases/073-p05-confirmation-campaign-v3/AUTHORIZATION.json"
 
     def _authorized_campaign(self, project, name, expected):
         """One development campaign admitted by a committed, unmodified owner authorization, else none."""
@@ -838,6 +839,22 @@ class SharedAccount:
             "authority": "explicit_user_reply",
             "project": "p05",
             "campaign": "p05-confirm-v2",
+            "split": "confirmation",
+            "max_attempts": 128,
+            "trials_per_case": 1,
+            "single_use": True,
+            "authorized_paid_spend_usd": "0.00",
+            "owner_total_loss_cap_usd": "5.00",
+            "policy_requests": 1712,
+            "independent_review": "WAIVED_BY_OWNER",
+            "holdout_funded": False,
+            "confirmation_funded": True,
+        }))
+        admitted.update(self._authorized_campaign("p05", self.P05_CONFIRMATION_V3_AUTHORIZATION, {
+            "authorization_id": "p05-confirmation-campaign-073-v1",
+            "authority": "explicit_user_reply",
+            "project": "p05",
+            "campaign": "p05-confirm-v3",
             "split": "confirmation",
             "max_attempts": 128,
             "trials_per_case": 1,
