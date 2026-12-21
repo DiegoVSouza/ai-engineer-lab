@@ -13,9 +13,14 @@
   "independent_review": "WAIVED_BY_OWNER",
   "holdout_funded": false,
   "confirmation_funded": true,
-  "owner_reply_date": "<FILL: date of the owner's reply>",
-  "owner_replies": ["<FILL: the owner's literal go, copied verbatim>"],
+  "owner_reply_date": "2026-12-21",
+  "owner_replies": [
+    "faz oque falta tudo"
+  ],
   "model": "openai/gpt-oss-20b",
-  "free_window": {"tokens_per_day": 200000, "tokens_per_minute": 8000},
-  "note": "Single-use P05 confirmation (32 fresh cases, 128 calls). Rename to AUTHORIZATION.json only after the owner's literal reply is filled in."
+  "free_window": {
+    "tokens_per_day": 200000,
+    "tokens_per_minute": 8000
+  },
+  "note": "Single-use P05 confirmation (32 fresh cases, 128 calls). The owner's reply answered the question 'Posso criar o AUTHORIZATION.json com o seu go e rodar a campanha de confirmacao do P05?'; it authorizes this campaign only, not P01 or P02."
 }
