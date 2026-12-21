@@ -4,13 +4,38 @@ Pesquisa e plano editorial para Diego Souza · 21 de dezembro de 2026
 
 ## Por onde começar
 
-Abra pelo **SupportOps**, com a pergunta **“Se a IA sugere um reembolso, quem pode aprovar?”**. Em seguida, conte como você avaliou o agente, como rastreou uma execução sem armazenar o conteúdo do prompt nos spans verificados e como evitou duplicar um efeito quando a fila reenviou uma tarefa. O mesmo produto rende histórias que mostram quatro competências diferentes.
+Abra pelo **SupportOps**, usando o resultado de uma avaliação. Na mesma campanha, os **16 controles offline passaram**, mas **nenhum dos quatro casos sem evidência passou com o modelo real**. Em seguida, mostre o teste que bloqueia a autoaprovação no fluxo padrão, o trace sem conteúdo nos spans verificados e a reentrega de um job. [Relatório de desenvolvimento](../../projects/p05/artifacts/evals/live/p05-dev-v1/report.json)
 
 **Posicionamento.** “Construo sistemas de IA aplicados e mostro como avalio os resultados, controlo ações e investigo falhas.”
 
 **Público inicial.** A série é para engenheiros de IA, líderes de engenharia e recrutadores técnicos no Brasil. Escreva em português claro e mantenha termos pelos quais o público reconhece o trabalho, como *evals*, MCP, RAG e OpenTelemetry. Deixe o case bilíngue no portfólio e experimente uma versão em inglês de um tema que já rendeu conversas qualificadas se quiser testar alcance internacional.
 
+## Checagem de dezembro · o que ainda dá visibilidade
+
+**Conclusão.** Ainda há distribuição para posts técnicos de perfil pessoal. Na amostra brasileira, o gancho sobre quem aprova o reembolso já aparece em ângulos muito parecidos, e até a ideia de um agente aprender a dizer “não sei” já tem cases com números. Sua estreia ganha uma história própria quando mostra o que dois testes do mesmo projeto conseguiram verificar e onde cada um deixou dúvidas.
+
+### Dados recentes de distribuição
+
+- **LinkedIn Engineering, 9 de novembro.** O sistema Profile Relevance recupera posts de fora da rede por contexto profissional. É um mecanismo do feed, com experimentos publicados pela plataforma e resultados agregados para quem recebe recomendações. Isso confirma um caminho de descoberta para autores com rede pequena, com alcance individual ainda variando. Use uma descrição profissional clara e trate do tema em que quer ser reconhecido. [LinkedIn Engineering, Profile Relevance](https://www.linkedin.com/blog/engineering/feed/profile-relevance-boosting-feed-relevance-with-llms-at-linkedin)
+- **Metricool, relatório publicado em dezembro.** Comparando janeiro a setembro de 2026 com o mesmo período de 2025, a média de impressões por post de perfil pessoal subiu **5%** na amostra, as interações ficaram quase estáveis e a taxa de engajamento caiu de **1,48% para 1,40%**. Os **317 milhões de posts** são o total de todas as redes estudadas. A tabela recente que compara os formatos com cliques está no recorte de páginas de empresa. [Metricool, edição 2027, páginas 39, 42 e 86](https://metricool.com/wp-content/uploads/state-of-social-media-2027-FR.pdf#page=39)
+- **Fyden, benchmark de novembro.** A mediana de novembro foi **625 impressões por post**, ante **566 em outubro**. Na faixa de até mil seguidores, a mediana ao longo de 12 meses foi **92 impressões** e o percentil 90 foi **617**, com 63 criadores nesse grupo. A base total reúne **42.635 posts de 930 criadores** que sincronizam seus dados com a ferramenta. Esses números mostram escala e variação. O grupo muda por mês, e o estudo não tem recorte de engenharia de IA no Brasil. [Fyden, benchmark de novembro de 2026](https://fyden.co/linkedin-benchmark/november-2026)
+- **Fyden, formatos em 15 de dezembro.** Em **50.756 posts de 1.057 criadores**, publicados de dezembro de 2025 a novembro de 2026, as medianas foram **717 impressões** para múltiplas imagens, **682** para PDF, **623** para imagem única, **561** para vídeo e **342** para texto puro, com arredondamento. PDF teve a maior mediana de comentários. As medianas agrupam posts diferentes de autores diferentes e medem exibições, não pessoas únicas. Uma imagem legível com os seus resultados dá uma forma de testar a pauta com menos esforço de edição. [Fyden, estudo por formato](https://fyden.co/best-linkedin-post-format)
+
+### O que já aparece em português
+
+Busca qualitativa, realizada em 21 de dezembro em páginas públicas e resultados indexados. Os termos incluíram “reembolso agente aprovação”, “aprovação humana agente IA”, “evals agente avaliação” e “agente avaliação não sei”. Esta amostra intencional serve para testar se o ângulo se repete e observar conversas públicas. As impressões, os salvamentos e as visitas ao perfil ficam no painel do autor.
+
+- **Reembolso e autonomia.** Bruno Henrique abre com um agente aprovando reembolsos sozinho; Cristiane Guerra usa um reembolso para discutir alçada e auditoria. Na versão pública consultada, o post de Cristiane mostrava **11 comentários**, com discussões sobre regra, fonte, limite acumulado e auditoria. O tema tem debate. “Quem aprova?” sozinho já apareceu quase do mesmo jeito. [Post de Bruno Henrique](https://pt.linkedin.com/posts/bhsaints_productmanagement-aiproductmanagement-agentesdeia-activity-7538558716837720064-ph3a), [Post de Cristiane Guerra](https://pt.linkedin.com/posts/cristianeguerra_gest%C3%A3odeprodutos-productmanagement-agentesdeia-activity-7532059668802801665-eYNp)
+- **Evals e decisões verificáveis.** Joaquim Cartaxo explica quando um agente deve acionar pesquisa e publica cenários de teste; Rafael Amorim dos Santos conta como compara casos escritos pelo agente e pelo fluxo atual sob avaliação cega. Danilo de Sousa tinha **596 seguidores** no retrato público consultado e recebeu uma pergunta técnica de um engenheiro de IA sobre avaliar o desempenho por grupo de usuário. É evidência de conversa qualificada em um perfil com menos de mil seguidores. [Joaquim Cartaxo](https://pt.linkedin.com/posts/joaquim-cartaxo-qa_qualityengineering-agentesdeia-evals-activity-7532182066231324672-y0v1), [Rafael Amorim dos Santos](https://pt.linkedin.com/posts/rafael-amorim-dos-santos_ia-qualidadedesoftware-lideran%C3%A7a-activity-7538562306096640000-bf6n), [Danilo de Sousa](https://pt.linkedin.com/posts/danilo-de-sousa-97594b187_engenhariadeia-llm-evals-activity-7526680702726074368-Yg4f)
+- **Admitir falta de evidência também é tema conhecido.** Samuel Silva descreve o custo de evitar invenções em um piloto de documentação interna, incluindo perguntas nas quais havia resposta e o assistente se absteve. A sua contribuição é mostrar, com relatórios próprios, o que passou nos controles offline, o que falhou com modelo real e o que uma rodada reservada incompleta deixa em aberto. [Samuel Silva](https://pt.linkedin.com/posts/samuel-silva-dev_os-4-desafios-de-um-assistente-de-ia-para-activity-7539691422044553216-J7JK), [Run de desenvolvimento](../../projects/p05/artifacts/evals/live/p05-dev-v1/report.json), [Run reservado incompleto](../../projects/p05/artifacts/evals/live/p05-holdout-v1/report.json)
+
+### Como testar no seu perfil
+
+Use as primeiras duas semanas como piloto de quatro posts. Comece com texto e uma imagem legível do relatório. No post de reembolso, mostre a condição concreta que você testou, pedinte e aprovador iguais no fluxo padrão. Feche o piloto com o trace e a reentrega do job. Faça as leituras de cada post após sete dias. Para descoberta, olhe impressões fora da rede em volume e proporção quando o LinkedIn mostrar a métrica. Para autoridade, procure perguntas técnicas de terceiros e visitas ao perfil que vieram do post. Compare também o tempo gasto produzindo cada formato. Seu primeiro mês formará a própria referência. [LinkedIn Help, métricas por post](https://www.linkedin.com/help/linkedin/answer/a523040/)
+
 ## O que as pesquisas dizem sobre engajamento
+
+Os estudos abaixo ajudam a montar hipóteses. Para a estreia e o retrato de fim de ano, use a checagem de dezembro acima.
 
 | Pergunta | Evidência | Aplicação para o seu perfil |
 |---|---|---|
@@ -50,8 +75,8 @@ O LinkedIn Notícias incluiu Engenharia de IA entre os cargos de maior crescimen
 
 | Prioridade | Projeto e gancho | Prova a mostrar |
 |---|---|---|
-| 1 | **P05 + P06 · SupportOps.** “Se a IA sugere um reembolso, quem pode aprovar?” | Diagrama do fluxo documentado de aprovação e, em outro post, console com ticket sintético e estado pendente. A demo de uma conta usa um tenant dedicado com uma exceção para reembolsos simulados. No fluxo padrão, solicitante e aprovador são pessoas distintas. [Case público](https://diego-portfolio-ai.pages.dev/pt/projects/supportops/), [Política da demo](../../projects/p05/.planning/phases/041-guided-demo/SPEC.md), [P06](../../projects/p06/README.pt-BR.md) |
-| 2 | **P05 · Evals.** “8 de 16. O que essa avaliação me ensinou sobre o agente.” | Relatório da campanha `p05-dev-v1`, com uma tentativa por caso, recorte de desenvolvimento, intervalo de Wilson de 0,28 a 0,72 e revisão humana pendente no run. Use “8 de 16 passaram na rubrica”. [Relatório do run](../../projects/p05/artifacts/evals/live/p05-dev-v1/report.json) |
+| 1 | **P05 · Evals.** “Os controles offline passaram. Em quatro casos sem evidência, o agente falhou.” | Relatório da campanha `p05-dev-v1`, com uma tentativa por caso, recorte de desenvolvimento, intervalo de Wilson de 0,28 a 0,72 e revisão humana pendente no run. Use “8 de 16 passaram na rubrica”. [Relatório do run](../../projects/p05/artifacts/evals/live/p05-dev-v1/report.json) |
+| 2 | **P05 + P06 · SupportOps.** “O que acontece quando a mesma pessoa solicita e tenta aprovar o reembolso?” | Diagrama do fluxo documentado de aprovação e, em outro post, console com ticket sintético e estado pendente. A demo de uma conta usa um tenant dedicado com uma exceção para reembolsos simulados. No fluxo padrão, solicitante e aprovador são pessoas distintas. [Case público](https://diego-portfolio-ai.pages.dev/pt/projects/supportops/), [Política da demo](../../projects/p05/.planning/phases/041-guided-demo/SPEC.md), [P06](../../projects/p06/README.pt-BR.md) |
 | 3 | **P03 · Observabilidade.** “O que um trace consegue mostrar sem registrar o prompt?” | Trace sintético revisado antes da captura, com spans pai e filho e campos de uso permitidos. A afirmação sobre ausência de conteúdo é sobre o caminho registrado. [P03](../../projects/p03/README.pt-BR.md), [Log de verificação](../../projects/p03/docs/harness/progress.md) |
 | 4 | **P04 · Workflow assíncrono.** “Se a fila entregar o mesmo job de novo, o que acontece com o efeito?” | Diagrama com primeira execução e reentrega, ligado ao caso de teste de idempotência. Explicite se a captura veio do gate determinístico. [P04](../../projects/p04/README.pt-BR.md) |
 | 5 | **P07 · Portfólio auditável.** “Como liguei os números do portfólio à execução que os produziu.” | Um número de um case, seu registro e o commit de origem. Aplique esse formato ao post de apresentação do portfólio. [P07](../../projects/p07/README.pt-BR.md) |
@@ -65,7 +90,7 @@ Comece na primeira semana completa em que puder acompanhar os comentários. As s
 
 | Semana | Quarta, 16h BRT | Sexta, 17h BRT |
 |---|---|---|
-| 1 | **P05 · PDF.** Quem aprova o reembolso que a IA propõe? Mostre a fronteira entre sugestão, regra e aprovação. Meça alcance fora da rede e visitas ao perfil. | **P05 · Texto + imagem.** O que aprendi quando 8 de 16 casos passaram. Mostre quadro com escopo e denominador. Meça salvamentos e perguntas sobre avaliação. |
+| 1 | **P05 · Texto + imagem.** Os controles offline passaram. Em quatro casos sem evidência, o agente falhou. Mostre o recorte do relatório. Meça impressões fora da rede e perguntas sobre avaliação. | **P05 · PDF ou duas imagens.** Quem solicitou tenta aprovar o próprio pedido. Mostre o estado esperado e o bloqueio no fluxo padrão. Meça visitas ao perfil e comentários técnicos. |
 | 2 | **P03 · Imagem anotada.** Um trace pai/filho e o que se consegue investigar com ele. Meça comentários técnicos. | **P04 · PDF.** O mesmo job chegou duas vezes. Conte o que foi verificado no retry. Meça salvamentos e compartilhamentos. |
 | 3 | **P06 · Vídeo curto.** Do ticket à decisão de aprovação em um cenário sintético. Mostre movimento só onde ele explica o fluxo. Meça visitas ao perfil e ao case. | **P05 · Duas imagens.** Uma resposta com citação e o trecho de fonte que a sustenta. Use dados de demonstração e conte o que a fonte permite concluir. Meça comentários e salvamentos. |
 | 4 | **P00 + P02 · PDF.** O que roda em `fake`, o que o `replay` verifica e quando um run `live` faz sentido. Meça salvamentos e envios. | **P07 · Texto + imagem.** Do número mostrado no portfólio até o run de origem. Convide para abrir o case. Meça cliques e conversas geradas. |
@@ -74,9 +99,23 @@ Guarde P01 e P08 para o segundo ciclo. Se o primeiro mês trouxer perguntas repe
 
 ## Rascunhos para começar
 
-### Post 1 · Quem pode aprovar?
+### Post 1 · Quando o agente precisava dizer que faltava evidência
 
-> Se a IA sugere um reembolso, quem pode aprovar?
+> Os 16 controles offline do meu agente passaram. Na mesma campanha, nenhum dos quatro casos sem evidência passou com o modelo real.
+>
+> Eu estava testando o SupportOps, meu projeto de suporte. Os controles offline verificavam regras como isolamento de dados e bloqueio de reembolso. Nos casos com modelo real, eu queria saber se o agente reconhecia quando os documentos disponíveis eram insuficientes para responder.
+>
+> O placar geral foi 8 de 16 na rodada de desenvolvimento. No recorte de perguntas que exigiam reconhecer a falta de evidência, o resultado foi 0 de 4. Em um conjunto reservado posterior, 8 de 10 passaram nessa categoria, mas a campanha terminou incompleta. Eram conjuntos diferentes.
+>
+> Hoje, quando vejo um placar geral de um agente, quero abrir os casos em que ele precisava parar e dizer que faltava evidência.
+>
+> Que tipo de pergunta você incluiria num teste para pegar esse erro?
+
+**Visual de estreia.** Faça uma imagem com dois painéis legíveis. “Controles offline · 16/16 passaram” e “Com modelo real · 0/4 passaram nos casos sem evidência”. Identifique a campanha de desenvolvimento. Use o link do case como destino para quem quiser conhecer o projeto. [Run de desenvolvimento](../../projects/p05/artifacts/evals/live/p05-dev-v1/report.json), [Run reservado incompleto](../../projects/p05/artifacts/evals/live/p05-holdout-v1/report.json), [Case SupportOps](https://diego-portfolio-ai.pages.dev/pt/projects/supportops/)
+
+### Post 2 · O que acontece se quem pediu tentar aprovar?
+
+> Coloquei a mesma pessoa para pedir e tentar aprovar um reembolso no SupportOps. O teste só passa se a aplicação recusar.
 >
 > Essa pergunta guiou uma decisão no SupportOps, um projeto de portfólio em que simulo uma operação de suporte.
 >
@@ -86,9 +125,9 @@ Guarde P01 e P08 para o segundo ciclo. Se o primeiro mês trouxer perguntas repe
 >
 > Onde você colocaria a aprovação humana em um fluxo de suporte automatizado?
 
-**PDF de cinco páginas.** Abra com a pergunta do post. Na segunda página, mostre um ticket fictício que pede reembolso. Na terceira, mostre a sugestão do agente. Na quarta, mostre a checagem de permissões, a segunda pessoa e o bloqueio da autoaprovação. Termine com o que o teste verifica e onde ler o case. Use “Quem aprova um reembolso sugerido por IA?” como título do PDF. [Case SupportOps](https://diego-portfolio-ai.pages.dev/pt/projects/supportops/)
+**PDF de cinco páginas.** Abra com a pergunta do post. Na segunda página, mostre um ticket fictício que pede reembolso. Na terceira, mostre a sugestão do agente. Na quarta, mostre a checagem de permissões, a segunda pessoa e o bloqueio da autoaprovação. Termine com o que o teste verifica e onde ler o case. Use “Quando a mesma pessoa pede e tenta aprovar” como título do PDF. [Case SupportOps](https://diego-portfolio-ai.pages.dev/pt/projects/supportops/)
 
-### Post 2 · O que 8 de 16 me dizem
+### Pauta complementar · Como montei a rubrica de uma resposta baseada em fontes
 
 > Em uma avaliação do SupportOps com modelo real, 8 de 16 casos passaram.
 >
