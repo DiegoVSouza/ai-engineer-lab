@@ -364,6 +364,9 @@ class AccountTests(unittest.TestCase):
         "independent_review": "WAIVED_BY_OWNER", "holdout_funded": False, "confirmation_funded": True,
     }
 
+    P05_CONFIRM_V2_AUTH = ".planning/llm-live-readiness/phases/072-p05-confirmation-campaign-v2/AUTHORIZATION.json"
+    P05_CONFIRM_V2_GOOD = {**P05_CONFIRM_GOOD, "authorization_id": "p05-confirmation-campaign-072-v1", "campaign": "p05-confirm-v2"}
+
     def commit_authorization(self, relative, payload):
         path = self.root / relative
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -489,6 +492,27 @@ class AccountTests(unittest.TestCase):
                 self.now[0] += 61
         with self.assertRaisesRegex(AccountBlocked, "operational_allocation_exhausted"):
             self.reserve(account, "p05", case="c-extra", campaign="p05-confirm-v1")
+
+    def test_p05_confirmation_v2_campaign_needs_its_own_single_use_authorization(self):
+        account = self.p05_account()
+        blocked = "protected_p05_allocation"
+        self.commit_p05_authorization(self.P05_GOOD)
+        self.commit_authorization(self.P05_HOLDOUT_AUTH, self.P05_HOLDOUT_GOOD)
+        with self.assertRaisesRegex(AccountBlocked, blocked):
+            self.reserve(account, "p05", campaign="p05-confirm-v2")
+        for tweak in ({"max_attempts": 129}, {"split": "holdout"}, {"confirmation_funded": False}, {"single_use": False},
+                      {"holdout_funded": True}, {"campaign": "p05-confirm-v3"}, {"authority": "assistant"}):
+            self.commit_authorization(self.P05_CONFIRM_V2_AUTH, {**self.P05_CONFIRM_V2_GOOD, **tweak})
+            with self.assertRaisesRegex(AccountBlocked, blocked):
+                self.reserve(account, "p05", campaign="p05-confirm-v2")
+        self.commit_authorization(self.P05_CONFIRM_V2_AUTH, self.P05_CONFIRM_V2_GOOD)
+        for index in range(128):
+            attempt = self.reserve(account, "p05", case=f"c-{index}", campaign="p05-confirm-v2")
+            account.complete("p05", attempt, input_tokens=80, output_tokens=20)
+            if index % 20 == 19:
+                self.now[0] += 61
+        with self.assertRaisesRegex(AccountBlocked, "operational_allocation_exhausted"):
+            self.reserve(account, "p05", case="c-extra", campaign="p05-confirm-v2")
 
     P02_AUTH = ".planning/llm-live-readiness/phases/058-p02-live-campaign/AUTHORIZATION.json"
     P02_GOOD = {
