@@ -1,0 +1,26 @@
+{
+  "authorization_id": "p05-confirmation-campaign-072-v1",
+  "authority": "explicit_user_reply",
+  "project": "p05",
+  "campaign": "p05-confirm-v2",
+  "split": "confirmation",
+  "max_attempts": 128,
+  "trials_per_case": 1,
+  "single_use": true,
+  "authorized_paid_spend_usd": "0.00",
+  "owner_total_loss_cap_usd": "5.00",
+  "policy_requests": 1712,
+  "independent_review": "WAIVED_BY_OWNER",
+  "holdout_funded": false,
+  "confirmation_funded": true,
+  "owner_reply_date": "2026-12-21",
+  "owner_replies": [
+    "faz"
+  ],
+  "model": "openai/gpt-oss-20b",
+  "free_window": {
+    "tokens_per_day": 200000,
+    "tokens_per_minute": 8000
+  },
+  "note": "Single-use P05 confirmation v2 (32 fresh cases, 128 calls). The owner's reply 'faz' answered 'Quer que eu crie o AUTHORIZATION.json da fase 072 com o seu go e rode a campanha p05-confirm-v2?', asked after the citation prompt change (P05 commit 1cd672d). It authorizes this campaign only, not P01 or P02."
+}

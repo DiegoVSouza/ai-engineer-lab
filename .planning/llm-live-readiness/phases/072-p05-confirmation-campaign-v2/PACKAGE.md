@@ -1,6 +1,6 @@
 # Authorization package - P05 confirmation run v2
 
-Status: PREPARED, NOT AUTHORIZED. No provider call has been made for v2.
+Status: AUTHORIZED by the owner reply "faz" (2026-12-21). No provider call has been made for v2 until the run starts.
 
 ## What is run
 
@@ -10,7 +10,7 @@ Status: PREPARED, NOT AUTHORIZED. No provider call has been made for v2.
 | Cases | 32 in `projects/p05/evals/datasets/confirm-v2/` (8 per model-generated family; sha256 of `cases.jsonl` at preparation `24811680e6a757629d9e099fe89b2e644d6cab9c57159cc586c2e2686b71c272`) |
 | Freshness | no id, source group, input or derived corpus shared with live-v1 or confirm-v1; proven by `tests/test_confirmation_split.py` |
 | Provider and model | Groq `openai/gpt-oss-20b`, free keys |
-| Candidate | unchanged since confirm-v1; frozen by `--freeze` after the authorization is committed |
+| Candidate | P05 `1cd672d`: confirm-v1 candidate plus a tightened citation sentence in the responder prompt (phase 044); frozen by `--freeze` after the authorization is committed. confirm-v1 results do not describe this candidate |
 | Diagnostic | a generic-exception stop now writes `client_exception` (class name, fixed reason word only) |
 
 ## Budget (estimates from recorded runs, not measurements)
