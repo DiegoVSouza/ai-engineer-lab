@@ -1,0 +1,20 @@
+LinkedIn publishing tools and Jev research | 2026-12-21
+
+Command (PowerShell): Python 3.13 local link and tool coverage audit via python -
+Scope: docs/knowledge/linkedin-publishing-tools.md
+Checks: Read the document as UTF-8; resolve each Markdown relative target from the document directory;
+count distinct HTTPS references; verify coverage of seenpaid, Buffer, n8n, TypeSafe, Jev Motion Director and Post Studio.
+Exit code: 0
+PASS: UTF-8 research, 6 resolved workspace/adjacent links, 27 distinct HTTPS references.
+
+Command:
+curl.exe --silent --show-error --location --max-time 12 --output NUL --write-out '%{http_code} %{url_effective}\n' https://typesafe.ai/blog/introducing-system-one-models-and-jev --output NUL https://docs.typesafe.ai/models --output NUL https://docs.typesafe.ai/api/system-one --output NUL https://seenpaid.com/blog/jev-review-tested-against-fable --output NUL https://developers.buffer.com/examples/create-draft-post.html --output NUL https://buffer.com/resources/api-media-uploads/
+Exit code: 0
+200 https://typesafe.ai/blog/introducing-system-one-models-and-jev
+200 https://docs.typesafe.ai/models
+200 https://docs.typesafe.ai/api/system-one
+200 https://seenpaid.com/blog/jev-review-tested-against-fable
+200 https://developers.buffer.com/examples/create-draft-post.html
+200 https://buffer.com/resources/api-media-uploads/
+
+The sibling Jev Motion Director checkout was reviewed locally using its README, handoff, plan and typed adapter. The research made no provider or publishing requests.
