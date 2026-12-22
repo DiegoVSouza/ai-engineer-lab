@@ -1,0 +1,2 @@
+POST /mcp without a token: HTTP 401
+machine 2870421c554548: started after deploy, autostop unchanged
