@@ -763,6 +763,7 @@ class SharedAccount:
     P01_FRAMEWORK_SMOKE_AUTHORIZATION = ".planning/llm-live-readiness/phases/067-p01-framework-smoke/AUTHORIZATION.json"
     P01_FRAMEWORK_SMOKE_V2_AUTHORIZATION = ".planning/llm-live-readiness/phases/068-p01-framework-smoke-recovery/AUTHORIZATION.json"
     P01_FRAMEWORK_SMOKE_V3_AUTHORIZATION = ".planning/llm-live-readiness/phases/069-p01-framework-smoke-completion/AUTHORIZATION.json"
+    P01_HOLDOUT_AUTHORIZATION = ".planning/llm-live-readiness/phases/076-p01-core-holdout-quality/AUTHORIZATION.json"
     P05_DIAGNOSTIC_AUTHORIZATION = ".planning/llm-live-readiness/phases/060-p05-diagnostic-campaign/AUTHORIZATION.json"
     P05_SMOKE_AUTHORIZATION = ".planning/llm-live-readiness/phases/062-p05-candidate-smoke/AUTHORIZATION.json"
     P05_ABSTENTION_AUTHORIZATION = ".planning/llm-live-readiness/phases/063-p05-abstention-smoke/AUTHORIZATION.json"
@@ -981,6 +982,22 @@ class SharedAccount:
             "policy_requests": 1000,
             "independent_review": "WAIVED_BY_OWNER",
             "holdout_funded": False,
+            "confirmation_funded": False,
+        }))
+        admitted.update(self._authorized_campaign("p01", self.P01_HOLDOUT_AUTHORIZATION, {
+            "authorization_id": "p01-core-holdout-quality-076-v1",
+            "authority": "explicit_user_reply",
+            "project": "p01",
+            "campaign": "p01-holdout-v1",
+            "split": "holdout",
+            "max_attempts": 168,
+            "trials_per_case": 1,
+            "single_use": True,
+            "authorized_paid_spend_usd": "0.00",
+            "owner_total_loss_cap_usd": "5.00",
+            "policy_requests": 1000,
+            "independent_review": "WAIVED_BY_OWNER",
+            "holdout_funded": True,
             "confirmation_funded": False,
         }))
         return admitted

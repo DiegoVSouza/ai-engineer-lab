@@ -913,6 +913,41 @@ class AccountTests(unittest.TestCase):
         with self.assertRaisesRegex(AccountBlocked, "operational_allocation_exhausted"):
             self.reserve(account, "p01", case="case-extra", campaign="p01-dev-v1")
 
+    P01_HOLDOUT_AUTH = ".planning/llm-live-readiness/phases/076-p01-core-holdout-quality/AUTHORIZATION.json"
+    P01_HOLDOUT_GOOD = {
+        "authorization_id": "p01-core-holdout-quality-076-v1", "authority": "explicit_user_reply", "project": "p01",
+        "campaign": "p01-holdout-v1", "split": "holdout", "max_attempts": 168, "trials_per_case": 1, "single_use": True,
+        "authorized_paid_spend_usd": "0.00", "owner_total_loss_cap_usd": "5.00", "policy_requests": 1000,
+        "independent_review": "WAIVED_BY_OWNER", "holdout_funded": True, "confirmation_funded": False,
+    }
+
+    def test_p01_core_holdout_needs_its_own_single_use_authorization_and_stops_at_168(self):
+        account = self.p01_account()
+        blocked = "reviewed_revalidation_scope_required"
+        with self.assertRaisesRegex(AccountBlocked, blocked):
+            self.reserve(account, "p01", campaign="p01-holdout-v1")
+        for tweak in ({"max_attempts": 169}, {"split": "development"}, {"holdout_funded": False}, {"single_use": False},
+                      {"confirmation_funded": True}, {"campaign": "p01-dev-v1"}, {"authority": "assistant"}):
+            self.commit_authorization(self.P01_HOLDOUT_AUTH, {**self.P01_HOLDOUT_GOOD, **tweak})
+            with self.assertRaisesRegex(AccountBlocked, blocked):
+                self.reserve(account, "p01", campaign="p01-holdout-v1")
+        self.commit_authorization(self.P01_HOLDOUT_AUTH, self.P01_HOLDOUT_GOOD)
+        self.assertEqual(account._p01_campaigns().get("p01-holdout-v1"), 168)
+        for index in range(168):
+            attempt = self.reserve(account, "p01", case=f"case-{index // 4}", campaign="p01-holdout-v1", call=index % 4 + 1)
+            account.complete("p01", attempt, input_tokens=80, output_tokens=20)
+            if index % 20 == 19:
+                self.now[0] += 61
+        with self.assertRaisesRegex(AccountBlocked, "operational_allocation_exhausted"):
+            self.reserve(account, "p01", case="case-extra", campaign="p01-holdout-v1")
+
+    def test_p01_core_holdout_authorization_does_not_admit_another_campaign(self):
+        account = self.p01_account()
+        self.commit_authorization(self.P01_HOLDOUT_AUTH, self.P01_HOLDOUT_GOOD)
+        for campaign in ("p01-dev-v1", "p01-holdout-v2"):
+            with self.assertRaisesRegex(AccountBlocked, "reviewed_revalidation_scope_required"):
+                self.reserve(account, "p01", campaign=campaign)
+
     def test_p01_framework_smoke_requires_its_exact_committed_twenty_call_authorization(self):
         account = self.p01_account()
         with self.assertRaisesRegex(AccountBlocked, "reviewed_revalidation_scope_required"):
