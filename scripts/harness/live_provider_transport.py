@@ -270,6 +270,7 @@ class ProviderSession:
             envelope["call_index"],
             input_bound,
             output_bound,
+            credential_slots=tuple(slot for slot, _ in self._key_slots),
         )
 
     def complete(self, envelope):

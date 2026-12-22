@@ -145,6 +145,20 @@ def machine_lease(path):
         handle.close()
 
 
+def credential_slot(credential_slots, attempts):
+    """The credential the next attempt uses: round robin over the slots by the number of accounted attempts, or None."""
+    if credential_slots is None:
+        return None
+    if (
+        not isinstance(credential_slots, tuple)
+        or not credential_slots
+        or any(type(slot) is not int or not 0 <= slot <= 4 for slot in credential_slots)
+        or len(set(credential_slots)) != len(credential_slots)
+    ):
+        raise AccountBlocked("invalid_credential_slots")
+    return credential_slots[attempts % len(credential_slots)]
+
+
 class SharedAccount:
     def __init__(
         self,
@@ -311,7 +325,15 @@ class SharedAccount:
                     money(row["actual_cost"])
                 if not math.isfinite(row["reserved_at"]) or row["reserved_at"] < 0:
                     raise AccountBlocked("invalid_usage_timestamp")
-                latest[attempt] = {**row, "project": project}
+                slot = None
+                if row["event"] == "reserved":
+                    try:
+                        slot = (json.loads(row["feedback"]) if row["feedback"] else {}).get("credential_slot")
+                    except (ValueError, AttributeError):
+                        slot = None
+                else:
+                    slot = latest[attempt].get("slot")
+                latest[attempt] = {**row, "project": project, "slot": slot if type(slot) is int else None}
             attempts.extend(latest.values())
         if sorted(row["ordinal"] for row in attempts) != list(
             range(1, len(attempts) + 1)
@@ -381,7 +403,14 @@ class SharedAccount:
             ),
         }
 
-    def _check(self, rows, project, reservation):
+    def _check(self, rows, project, reservation, slot=None):
+        """`slot` is the credential this call will use. Recorded feedback shows every key has its own request quota, so the
+        daily request count and the provider's remaining-request checkpoints are kept per credential when it is known.
+        Attempts without a recorded slot count against every credential. Without a slot the pooled rule applies unchanged."""
+
+        def mine(item):
+            return slot is None or item.get("slot") in (None, slot)
+
         now = self.clock()
         if type(now) not in (int, float) or not math.isfinite(now) or now < 0:
             raise AccountBlocked("invalid_account_clock")
@@ -427,10 +456,11 @@ class SharedAccount:
             later = [
                 r
                 for r in rows
-                if r["ordinal"] > feedback.get("account_ordinal", len(rows))
+                if r["ordinal"] > feedback.get("account_ordinal", len(rows)) and mine(r)
             ]
             if (
                 "remaining_requests" in feedback
+                and mine(row)
                 and now < observed + feedback.get("request_reset_seconds", 86400)
                 and len(later) + 1 > feedback["remaining_requests"]
             ):
@@ -464,10 +494,11 @@ class SharedAccount:
             for row in rows
             if row["ordinal"] > preflight.get("account_ordinal", len(rows))
         ]
+        later_requests = [row for row in later if mine(row)]
         if (
             "remaining_requests" in preflight
             and now < observed + preflight.get("request_reset_seconds", 86400)
-            and len(later) + 1 > preflight["remaining_requests"]
+            and len(later_requests) + 1 > preflight["remaining_requests"]
         ):
             raise AccountBlocked("provider_request_capacity_checkpoint")
         if "remaining_tokens" in preflight and now < observed + preflight.get(
@@ -484,7 +515,8 @@ class SharedAccount:
                 raise AccountBlocked("provider_token_capacity_checkpoint")
         for seconds, suffix in ((60, "minute"), (86400, "day")):
             active = [row for row in rows if row["reserved_at"] >= now - seconds]
-            if len(active) + 1 > limits[f"requests_per_{suffix}"]:
+            counted = [row for row in active if mine(row)] if suffix == "day" else active
+            if len(counted) + 1 > limits[f"requests_per_{suffix}"]:
                 raise AccountBlocked(f"free_request_{suffix}_checkpoint")
             total = sum(
                 self.usage(row)["input_tokens"] + self.usage(row)["output_tokens"]
@@ -593,6 +625,7 @@ class SharedAccount:
         cost,
         *,
         reservation=False,
+        credential_slots=None,
     ):
         rows = self._history()
         if project not in self._references():
@@ -709,6 +742,7 @@ class SharedAccount:
                 "output_tokens": output_tokens,
                 "estimated_cost_usd": cost,
             },
+            credential_slot(credential_slots, len(rows)),
         )
         if project == "p00" and self.policy["projects"]["p00"]["requests"] in {219, *P00_FUNDED_CAMPAIGNS}:
             if any(row["event"] == "completed" and row["status"] != "ok" for row in operation):
@@ -1288,7 +1322,8 @@ class SharedAccount:
             raise AccountBlocked("reviewed_diagnostic_authority_or_history_invalid") from None
 
     def preview(
-        self, project, campaign, case_id, trial, call_index, input_tokens, output_tokens
+        self, project, campaign, case_id, trial, call_index, input_tokens, output_tokens,
+        *, credential_slots=None,
     ):
         cost = self._prepare_reservation(
             project, campaign, case_id, trial, call_index, input_tokens, output_tokens
@@ -1303,6 +1338,7 @@ class SharedAccount:
                 input_tokens,
                 output_tokens,
                 cost,
+                credential_slots=credential_slots,
             )
         return {
             "status": "approved",
@@ -1315,13 +1351,7 @@ class SharedAccount:
         self, project, campaign, case_id, trial, call_index, input_tokens, output_tokens,
         *, credential_slots=None,
     ):
-        if credential_slots is not None and (
-            not isinstance(credential_slots, tuple)
-            or not credential_slots
-            or any(type(slot) is not int or not 0 <= slot <= 4 for slot in credential_slots)
-            or len(set(credential_slots)) != len(credential_slots)
-        ):
-            raise AccountBlocked("invalid_credential_slots")
+        credential_slot(credential_slots, 0)
         cost = self._prepare_reservation(
             project, campaign, case_id, trial, call_index, input_tokens, output_tokens
         )
@@ -1336,9 +1366,10 @@ class SharedAccount:
                 output_tokens,
                 cost,
                 reservation=True,
+                credential_slots=credential_slots,
             )
             attempt = uuid.uuid4().hex
-            slot = credential_slots[len(rows) % len(credential_slots)] if credential_slots else None
+            slot = credential_slot(credential_slots, len(rows))
             try:
                 with closing(sqlite3.connect(self.path(project))) as db:
                     db.execute("PRAGMA synchronous=FULL")

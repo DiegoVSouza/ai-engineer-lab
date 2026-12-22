@@ -1171,6 +1171,73 @@ class AccountTests(unittest.TestCase):
         with self.assertRaisesRegex(AccountBlocked, "free_request_day"):
             self.reserve(account, "p02")
 
+    def slotted(self, account, index, slots=(0, 1)):
+        attempt, slot = account.reserve("p02", "campaign", f"case-{index}", 1, 1, 100, 50, credential_slots=slots)
+        return attempt, slot
+
+    def test_known_credential_slots_count_daily_requests_per_key(self):
+        # Recorded Groq feedback shows each key has its own request quota, so slotted attempts are limited per key.
+        self.policy["free_limits"]["requests_per_day"] = 2
+        account = self.account()
+        used = []
+        for index in range(4):
+            attempt, slot = self.slotted(account, index)
+            used.append(slot)
+            account.complete("p02", attempt, input_tokens=10, output_tokens=10)
+        self.assertEqual(used, [0, 1, 0, 1])
+        with self.assertRaisesRegex(AccountBlocked, "free_request_day"):
+            self.slotted(account, 4)
+        self.now[0] += 86401
+        self.slotted(account, 5)
+
+    def test_without_slots_the_daily_request_limit_stays_pooled(self):
+        self.policy["free_limits"]["requests_per_day"] = 2
+        account = self.account()
+        for index in range(2):
+            attempt = account.reserve("p02", "campaign", f"case-{index}", 1, 1, 100, 50)
+            account.complete("p02", attempt, input_tokens=10, output_tokens=10)
+        with self.assertRaisesRegex(AccountBlocked, "free_request_day"):
+            account.reserve("p02", "campaign", "case-2", 1, 1, 100, 50)
+
+    def test_attempts_without_a_recorded_slot_count_against_every_key(self):
+        self.policy["free_limits"]["requests_per_day"] = 2
+        account = self.account()
+        for index in range(2):
+            attempt = account.reserve("p02", "campaign", f"case-{index}", 1, 1, 100, 50)
+            account.complete("p02", attempt, input_tokens=10, output_tokens=10)
+        with self.assertRaisesRegex(AccountBlocked, "free_request_day"):
+            self.slotted(account, 2)
+
+    def test_preview_predicts_the_slot_reserve_will_use(self):
+        self.policy["free_limits"]["requests_per_day"] = 1
+        account = self.account()
+        attempt, _ = self.slotted(account, 0)
+        account.complete("p02", attempt, input_tokens=10, output_tokens=10)
+        account.preview("p02", "campaign", "case-1", 1, 1, 100, 50, credential_slots=(0, 1))  # slot 1 is empty
+        attempt, slot = self.slotted(account, 1)
+        self.assertEqual(slot, 1)
+        account.complete("p02", attempt, input_tokens=10, output_tokens=10)
+        with self.assertRaisesRegex(AccountBlocked, "free_request_day"):
+            account.preview("p02", "campaign", "case-2", 1, 1, 100, 50, credential_slots=(0, 1))
+
+    def test_remaining_requests_of_one_key_do_not_block_the_other_key(self):
+        account = self.account()
+        attempt, slot = self.slotted(account, 0)
+        self.assertEqual(slot, 0)
+        account.complete("p02", attempt, input_tokens=10, output_tokens=10,
+                         feedback={"remaining_requests": 1, "request_reset_seconds": 3600})
+        outcomes = []
+        for index in range(1, 5):
+            try:
+                attempt, slot = self.slotted(account, index)
+            except AccountBlocked as blocked:
+                outcomes.append(str(blocked))
+                break
+            outcomes.append(slot)
+            account.complete("p02", attempt, input_tokens=10, output_tokens=10)
+        # slot 1, slot 0 (first later request on key 0), slot 1, then key 0 has no remaining request left.
+        self.assertEqual(outcomes, [1, 0, 1, "provider_request_capacity_checkpoint"])
+
     def test_smaller_authenticated_capacity_and_reset_are_honored(self):
         account = self.account()
         attempt = self.reserve(account)
