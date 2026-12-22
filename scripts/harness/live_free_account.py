@@ -769,6 +769,7 @@ class SharedAccount:
     P05_ABSTENTION_AUTHORIZATION = ".planning/llm-live-readiness/phases/063-p05-abstention-smoke/AUTHORIZATION.json"
     P01_DEV2_AUTHORIZATION = ".planning/llm-live-readiness/phases/077-p01-core-dev-candidate/AUTHORIZATION.json"
     P01_DEV3_AUTHORIZATION = ".planning/llm-live-readiness/phases/078-p01-core-dev-candidate-v3/AUTHORIZATION.json"
+    P01_DEV4_AUTHORIZATION = ".planning/llm-live-readiness/phases/079-p01-core-dev-candidate-v4/AUTHORIZATION.json"
     P05_HOLDOUT_AUTHORIZATION = ".planning/llm-live-readiness/phases/061-p05-holdout-campaign/AUTHORIZATION.json"
     P05_CONFIRMATION_AUTHORIZATION = ".planning/llm-live-readiness/phases/071-p05-confirmation-campaign/AUTHORIZATION.json"
     P05_CONFIRMATION_V2_AUTHORIZATION = ".planning/llm-live-readiness/phases/072-p05-confirmation-campaign-v2/AUTHORIZATION.json"
@@ -1007,6 +1008,22 @@ class SharedAccount:
             "authority": "explicit_user_reply",
             "project": "p01",
             "campaign": "p01-dev-v3",
+            "split": "development",
+            "max_attempts": 72,
+            "trials_per_case": 1,
+            "single_use": True,
+            "authorized_paid_spend_usd": "0.00",
+            "owner_total_loss_cap_usd": "5.00",
+            "policy_requests": 1000,
+            "independent_review": "WAIVED_BY_OWNER",
+            "holdout_funded": False,
+            "confirmation_funded": False,
+        }))
+        admitted.update(self._authorized_campaign("p01", self.P01_DEV4_AUTHORIZATION, {
+            "authorization_id": "p01-core-dev-candidate-079-v1",
+            "authority": "explicit_user_reply",
+            "project": "p01",
+            "campaign": "p01-dev-v4",
             "split": "development",
             "max_attempts": 72,
             "trials_per_case": 1,
