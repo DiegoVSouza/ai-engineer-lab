@@ -129,7 +129,7 @@ class FlyOperatorScripts(unittest.TestCase):
         self.run_script(POWER, "-Action", "Stop")
         stopped = [call[call.index("--app") + 1] for call in self.calls() if call[:2] == ["machine", "stop"]]
         self.assertEqual(stopped[0], "supportops-lab-web")
-        result = self.run_script(DEPLOY, "-Action", "Up", "-DryRun")
+        result = self.run_script(DEPLOY, "-Action", "Up", "-DryRun", "-SyncOidcClient")
         self.assertIn("idp_clients.py", result.stdout)
 
     def test_reconcile_starts_without_deploying(self):
@@ -137,8 +137,11 @@ class FlyOperatorScripts(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertFalse(any(call[0] == "deploy" for call in self.calls()))
         result = self.run_script(DEPLOY, "-Action", "Reconcile", "-DryRun")
-        self.assertIn("idp_clients.py", result.stdout)
+        self.assertIn("skip: console OIDC client sync", result.stdout)
+        self.assertNotIn("idp_clients.py", result.stdout)
         self.assertIn("probe public URLs", result.stdout)
+        result = self.run_script(DEPLOY, "-Action", "Reconcile", "-DryRun", "-SyncOidcClient")
+        self.assertIn("idp_clients.py", result.stdout)
 
     def test_autostop_apps_are_not_judged_by_machine_checks(self):
         text = POWER.read_text(encoding="utf-8")
