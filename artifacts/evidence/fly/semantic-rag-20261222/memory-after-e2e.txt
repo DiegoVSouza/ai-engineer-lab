@@ -1,0 +1,6 @@
+Connecting to fdaa:24:282a:a7b:283:1022:e97e:2...
+MemTotal:        2018508 kB
+MemFree:          662236 kB
+MemAvailable:    1018032 kB
+python -m supportops_platform.service_runtime  peak 762620 kB now 762620 kB
+python -m uvicorn supportops_platform.api.app:app --host 0.0.0.0 --port 8000 --log-config  peak 132240 kB now 132240 kB

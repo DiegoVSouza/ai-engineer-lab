@@ -1,0 +1,280 @@
+**********************
+PowerShell transcript start
+Start time: 20261222143906
+Username: CHODO\dvsdi
+RunAs User: CHODO\dvsdi
+Configuration Name: 
+Machine: CHODO (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Program Files\PowerShell\7\pwsh.dll -File ops/fly/deploy.ps1 -Action Deploy -Only supportops-lab-p05
+Process ID: 29140
+PSVersion: 7.6.11
+PSEdition: Core
+GitCommitId: 7.6.11
+OS: Microsoft Windows 10.0.26300
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Validating C:\estudo\Golpe\lab\fly\p05\fly.toml
+Ô£ô Configuration is valid
+==> Verifying app config
+--> Verified app config
+==> Building image
+Setting up a Depot builder...
+==> Building image with Depot
+--> ]8;;build: ]8;;
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.45kB 0.2s done
+#1 DONE 0.2s
+
+#2 [internal] load metadata for docker.io/library/python:3.13.12-slim
+#2 DONE 0.5s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 129B 0.2s
+#3 transferring context: 129B 0.2s done
+#3 DONE 0.2s
+
+#4 [build  1/11] FROM docker.io/library/python:3.13.12-slim@sha256:f1927c75e81efd1e091dbd64b6c0ecaa5630b38635a3d1c04034ac636e1f94c8
+#4 resolve docker.io/library/python:3.13.12-slim@sha256:f1927c75e81efd1e091dbd64b6c0ecaa5630b38635a3d1c04034ac636e1f94c8 done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 1.45MB 1.7s done
+#5 DONE 1.9s
+
+#6 [build  2/11] WORKDIR /app
+#6 CACHED
+
+#7 [build  3/11] RUN pip install --no-cache-dir uv==0.12.7
+#7 CACHED
+
+#8 [build  4/11] COPY pyproject.toml uv.lock ./
+#8 DONE 0.0s
+
+#9 [build  5/11] COPY artifacts/packages ./artifacts/packages
+#9 DONE 0.0s
+
+#10 [build  6/11] COPY migrations ./migrations
+#10 DONE 0.0s
+
+#11 [build  7/11] COPY scripts ./scripts
+#11 DONE 0.0s
+
+#12 [build  8/11] COPY supportops_platform ./supportops_platform
+#12 DONE 0.0s
+
+#13 [build  9/11] COPY agent/prompts ./agent/prompts
+#13 DONE 0.0s
+
+#14 [build 10/11] COPY infra/logging ./logcfg
+#14 DONE 0.0s
+
+#15 [build 11/11] RUN set -e; extras="";     if [ "true" = "true" ]; then extras="$extras --extra live"; fi;     if [ "true" = "true" ]; then extras="$extras --extra rag"; fi;     uv sync --locked --no-dev $extras; mkdir -p models;     if [ "true" = "true" ]; then       .venv/bin/python -c "from supportops_platform.rag.embeddings import LocalEmbedder; LocalEmbedder().embed(['warm'])";       echo "280b5fe103cc79d891d672f47826067835b7feed8b0b1865e34ed38f21719b49  $(find models -name model_quantized.onnx | head -1)" | sha256sum -c -;     fi
+#15 0.369 Using CPython 3.13.12 interpreter at: /usr/local/bin/python3
+#15 0.369 Creating virtual environment at: .venv
+#15 0.403 Resolved 110 packages in 28ms
+#15 0.419    Building supportops-platform @ file:///app
+#15 0.509 Downloading tokenizers (3.2MiB)
+#15 0.511 Downloading cryptography (4.5MiB)
+#15 0.521 Downloading asyncpg (3.4MiB)
+#15 0.521 Downloading pillow (6.8MiB)
+#15 0.522 Downloading grpcio (6.8MiB)
+#15 0.522 Downloading numpy (15.0MiB)
+#15 0.523 Downloading onnxruntime (26.5MiB)
+#15 0.523 Downloading zstandard (5.3MiB)
+#15 0.524 Downloading psycopg-binary (4.2MiB)
+#15 0.524 Downloading hf-xet (4.2MiB)
+#15 0.531 Downloading pydantic-core (2.1MiB)
+#15 0.532 Downloading botocore (15.3MiB)
+#15 1.226  Downloaded pydantic-core
+#15 1.462  Downloaded tokenizers
+#15 1.502  Downloaded hf-xet
+#15 1.530  Downloaded psycopg-binary
+#15 1.535  Downloaded asyncpg
+#15 1.546  Downloaded zstandard
+#15 1.666  Downloaded pillow
+#15 1.745  Downloaded grpcio
+#15 1.810  Downloaded cryptography
+#15 1.915  Downloaded onnxruntime
+#15 2.125  Downloaded numpy
+#15 2.144       Built supportops-platform @ file:///app
+#15 2.371  Downloaded botocore
+#15 2.371 Prepared 96 packages in 1.96s
+#15 2.497 Installed 101 packages in 125ms
+#15 2.497  + aiosqlite==0.22.1
+#15 2.497  + annotated-doc==0.0.5
+#15 2.498  + annotated-types==0.8.0
+#15 2.498  + anyio==4.15.1
+#15 2.498  + asyncpg==0.30.0
+#15 2.498  + attrs==26.1.0
+#15 2.498  + boto3==1.43.114
+#15 2.498  + botocore==1.43.114
+#15 2.498  + certifi==2026.7.22
+#15 2.498  + cffi==2.1.1
+#15 2.498  + charset-normalizer==3.5.2
+#15 2.498  + click==8.5.0
+#15 2.498  + cryptography==50.0.2
+#15 2.498  + distro==1.9.0
+#15 2.498  + fastapi==0.142.4
+#15 2.498  + fastembed==0.10.0
+#15 2.498  + filelock==4.7.0
+#15 2.498  + flatbuffers==26.12.11
+#15 2.498  + fsspec==2026.9.0
+#15 2.498  + googleapis-common-protos==1.75.5
+#15 2.498  + groq==1.7.0
+#15 2.498  + grpcio==1.84.0
+#15 2.498  + h11==0.16.0
+#15 2.498  + hf-xet==1.8.2
+#15 2.498  + httpcore==1.0.9
+#15 2.498  + httpcore2==2.13.1
+#15 2.498  + httpx==0.28.1
+#15 2.498  + httpx2==2.13.1
+#15 2.498  + huggingface-hub==2.8.0
+#15 2.498  + idna==3.20
+#15 2.498  + jmespath==1.1.0
+#15 2.498  + jsonpatch==1.36
+#15 2.498  + jsonpointer==3.4
+#15 2.498  + jsonschema==4.26.0
+#15 2.498  + jsonschema-specifications==2025.9.1
+#15 2.498  + langchain-core==1.6.13
+#15 2.498  + langchain-protocol==0.0.20
+#15 2.498  + langgraph==1.1.10
+#15 2.498  + langgraph-checkpoint==4.3.0
+#15 2.498  + langgraph-checkpoint-sqlite==3.1.2
+#15 2.498  + langgraph-prebuilt==1.0.13
+#15 2.498  + langgraph-sdk==0.3.15
+#15 2.498  + langsmith==0.14.12
+#15 2.498  + loguru==0.8.0
+#15 2.498  + mcp==2.3.0
+#15 2.498  + mcp-types==2.3.0
+#15 2.498  + mmh3==5.3.2
+#15 2.498  + numpy==2.5.5
+#15 2.498  + onnxruntime==1.32.0
+#15 2.498  + opentelemetry-api==1.45.1
+#15 2.499  + opentelemetry-exporter-otlp-common==0.66b1
+#15 2.499  + opentelemetry-exporter-otlp-proto-common==1.45.1
+#15 2.499  + opentelemetry-exporter-otlp-proto-grpc==1.45.1
+#15 2.499  + opentelemetry-proto==1.45.1
+#15 2.499  + opentelemetry-sdk==1.45.1
+#15 2.499  + opentelemetry-semantic-conventions==0.66b1
+#15 2.499  + orjson==3.13.0
+#15 2.499  + ormsgpack==1.13.0
+#15 2.499  + packaging==26.3
+#15 2.499  + pillow==13.0.0
+#15 2.499  + prometheus-client==0.26.0
+#15 2.499  + protobuf==7.36.2
+#15 2.499  + psycopg==3.2.10
+#15 2.499  + psycopg-binary==3.2.10
+#15 2.499  + py-rust-stemmers==0.1.8
+#15 2.499  + pycparser==3.11
+#15 2.499  + pydantic==2.14.1
+#15 2.499  + pydantic-core==2.50.1
+#15 2.499  + pyjwt==2.15.1
+#15 2.499  + python-dateutil==2.9.0.post0
+#15 2.499  + python-multipart==0.0.32
+#15 2.499  + pyyaml==6.0.3
+#15 2.499  + redis==6.4.0
+#15 2.499  + referencing==0.37.0
+#15 2.499  + requests==2.34.2
+#15 2.499  + requests-toolbelt==1.0.0
+#15 2.499  + rpds-py==2026.9.1
+#15 2.499  + s3transfer==0.19.2
+#15 2.499  + six==1.17.0
+#15 2.499  + sniffio==1.3.1
+#15 2.499  + sqlite-vec==0.1.9
+#15 2.499  + sse-starlette==3.5.0
+#15 2.499  + starlette==1.8.0
+#15 2.499  + supportops-agents==0.1.1 (from file:///app/artifacts/packages/supportops_agents-0.1.1-py3-none-any.whl)
+#15 2.499  + supportops-ai-toolkit==0.2.0 (from file:///app/artifacts/packages/supportops_ai_toolkit-0.2.0-py3-none-any.whl)
+#15 2.499  + supportops-async==0.1.4 (from file:///app/artifacts/packages/supportops_async-0.1.4-py3-none-any.whl)
+#15 2.499  + supportops-foundation==1.0.1 (from file:///app/artifacts/packages/supportops_foundation-1.0.1-py3-none-any.whl)
+#15 2.499  + supportops-obs==0.3.1 (from file:///app/artifacts/packages/supportops_obs-0.3.1-py3-none-any.whl)
+#15 2.499  + supportops-platform==0.4.5 (from file:///app)
+#15 2.499  + tenacity==9.2.1
+#15 2.500  + tokenizers==0.23.3
+#15 2.500  + tqdm==4.70.2
+#15 2.500  + truststore==0.10.5
+#15 2.500  + typing-extensions==4.16.0
+#15 2.500  + typing-inspection==0.4.4
+#15 2.500  + urllib3==2.8.0
+#15 2.500  + uuid-utils==0.18.0
+#15 2.500  + uvicorn==0.46.0
+#15 2.500  + websockets==17.3
+#15 2.500  + xxhash==4.0.2
+#15 2.500  + zstandard==0.25.0
+#15 5.194
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+#15 5.345
+Fetching 5 files:  20%|ÔûêÔûê        | 1/5 [00:00<00:00,  6.59it/s]
+Fetching 5 files:  80%|ÔûêÔûêÔûêÔûêÔûêÔûêÔûêÔûê  | 4/5 [00:03<00:00,  1.07it/s]
+Fetching 5 files: 100%|ÔûêÔûêÔûêÔûêÔûêÔûêÔûêÔûêÔûêÔûê| 5/5 [00:11<00:00,  2.77s/it]
+Fetching 5 files: 100%|ÔûêÔûêÔûêÔûêÔûêÔûêÔûêÔûêÔûêÔûê| 5/5 [00:11<00:00,  2.20s/it]
+#15 19.49 models/models--Xenova--paraphrase-multilingual-mpnet-base-v2/snapshots/e5d116277351513fd260955ece953ecddde7046e/onnx/model_quantized.onnx: OK
+#15 DONE 19.6s
+
+#16 [stage-1 3/5] RUN groupadd --gid 10001 app && useradd --uid 10001 --gid app --home /app app
+#16 CACHED
+
+#17 [stage-1 4/5] COPY --from=build --chown=app:app /app /app
+#17 DONE 13.4s
+
+#18 [stage-1 5/5] RUN mkdir -p /app/artifacts && chown app:app /app/artifacts
+#18 DONE 0.2s
+
+#19 exporting to image
+#19 exporting layers
+#19 exporting layers 14.6s done
+#19 exporting manifest sha256:530a06435bce614c8bc20fb877812360383a99bf1e084e239016598cebf44c24 done
+#19 exporting config sha256:1a4f49707fa37c6cf32809290c49071f3d3a19d6648090e5b75ac8b91f870994 done
+#19 pushing layers for registry.fly.io/supportops-lab-p05:deployment-01MAFDBX03BS7CE9TAZRJ9SGTC@sha256:530a06435bce614c8bc20fb877812360383a99bf1e084e239016598cebf44c24
+#19 pushing layer sha256:1a4f49707fa37c6cf32809290c49071f3d3a19d6648090e5b75ac8b91f870994
+#19 pushing layer sha256:2c1ce468d9f3d941396801f6e3afc8921466650dd05430fe644cd3537713d27f
+#19 pushing layer sha256:023b0eecc2210c5fab2ac7844db4d3f3b73c22dade3893e2762fff1cad414966
+#19 pushing layer sha256:66a4cfdf532db93640cb7f208fef190c21cbd1782087cc46fa14bc37269e2c80
+#19 pushing layer sha256:93d6b9e86d4ce5c7713459e98479cb7b488f7eeb3d13032748f26d3bfb507908
+#19 pushing layer sha256:c89c49e640bd60bc2b3cc5a977bd60fbdb12c6431ba3513d8fe838edd274f2dd
+#19 pushing layer sha256:74a593dc39ed7b714b299936f6f2dafaa1969e3acd7954cc28ac0a89dfbeade3
+#19 pushing layer sha256:b21f2cfbbca484c42f92c16a1ff4404cfc7b6cf526ec4108fe3db1cbe13306fe
+#19 pushing layer sha256:a8af987cf6655a5cfb435565bf4e8d8d098cf50dfdd633537ce0c0a1e25d5fc0
+#19 pushing layer sha256:c89c49e640bd60bc2b3cc5a977bd60fbdb12c6431ba3513d8fe838edd274f2dd 0.5s done
+#19 pushing layer sha256:2c1ce468d9f3d941396801f6e3afc8921466650dd05430fe644cd3537713d27f 0.6s done
+#19 pushing layer sha256:b21f2cfbbca484c42f92c16a1ff4404cfc7b6cf526ec4108fe3db1cbe13306fe 0.6s done
+#19 pushing layer sha256:023b0eecc2210c5fab2ac7844db4d3f3b73c22dade3893e2762fff1cad414966 0.6s done
+#19 pushing layer sha256:66a4cfdf532db93640cb7f208fef190c21cbd1782087cc46fa14bc37269e2c80 0.7s done
+#19 pushing layer sha256:74a593dc39ed7b714b299936f6f2dafaa1969e3acd7954cc28ac0a89dfbeade3 1.9s done
+#19 pushing layer sha256:93d6b9e86d4ce5c7713459e98479cb7b488f7eeb3d13032748f26d3bfb507908 2.0s done
+#19 pushing layer sha256:1a4f49707fa37c6cf32809290c49071f3d3a19d6648090e5b75ac8b91f870994 12.1s done
+#19 pushing layers for registry.fly.io/supportops-lab-p05:deployment-01MAFDBX03BS7CE9TAZRJ9SGTC@sha256:530a06435bce614c8bc20fb877812360383a99bf1e084e239016598cebf44c24 47.0s done
+#19 pushing layer sha256:a8af987cf6655a5cfb435565bf4e8d8d098cf50dfdd633537ce0c0a1e25d5fc0 46.9s done
+#19 pushing manifest for registry.fly.io/supportops-lab-p05:deployment-01MAFDBX03BS7CE9TAZRJ9SGTC@sha256:530a06435bce614c8bc20fb877812360383a99bf1e084e239016598cebf44c24
+#19 pushing manifest for registry.fly.io/supportops-lab-p05:deployment-01MAFDBX03BS7CE9TAZRJ9SGTC@sha256:530a06435bce614c8bc20fb877812360383a99bf1e084e239016598cebf44c24 4.0s done
+#19 DONE 65.6s
+--> ]8;;Build Summary: ]8;;
+--> Building image done
+image: registry.fly.io/supportops-lab-p05:deployment-01MAFDBX03BS7CE9TAZRJ9SGTC
+
+Watch your deployment at https://fly.io/apps/supportops-lab-p05/monitoring
+
+image size: 336 MB
+Updating existing machines in 'supportops-lab-p05' with rolling strategy
+> Acquiring lease for 8111936b990258
+> Acquired lease for 8111936b990258
+> Updating machine config for 8111936b990258
+> Updating 8111936b990258 [app]
+> Updated machine config for 8111936b990258
+Ô£ö Machine 8111936b990258 is now in a good state
+> Clearing lease for 8111936b990258
+Ô£ö Cleared lease for 8111936b990258
+Checking DNS configuration for supportops-lab-p05.fly.dev
+Ô£ô DNS configuration verified
+
+Visit your newly deployed app at https://supportops-lab-p05.fly.dev/
+
+App already scaled to desired state. No need for changes
+**********************
+PowerShell transcript end
+End time: 20261222144146
+**********************

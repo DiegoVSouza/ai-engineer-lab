@@ -24,6 +24,8 @@ The API and MCP process groups use shared 1x/256 MB machines and Fly Proxy autos
 
 Using Fly's official list prices checked on 2026-10-23, the machines total, if they were left running all month, about USD 21.34 per 30 days at the current sizes. The three volumes total 12 GB, about USD 1.80 per month, giving an idle baseline near USD 23.14 before stopped root filesystems and network traffic; API/MCP runtime adds compute while active. The earlier estimate of USD 28.93 was wrong: it used outdated machine prices and understated the baseline. Actual billing depends on usage. The 10 GB PostgreSQL volume currently holds about 84 MB; Fly volumes cannot be shrunk in place. Moving it to 1 GB requires a logical database migration and would save about USD 1.35/month.
 
+Since 2026-12-22 the P05 machine has 2 GB, because its worker runs the embedding model in process (peak 763 MB). Autostop is unchanged, so the larger size is billed only while the demo is awake. The totals above predate this change.
+
 ## One-command lifecycle
 
 `python scripts/stack.py fly-up` and `python scripts/stack.py fly-down` are the operator entry points; `fly-status` is read-only and `-DryRun` previews a change. All three wrap `ops/fly/deploy.ps1`, and every app name passes through the allowlist in `ops/fly/stack-apps.ps1`. See the README for the side-by-side table with the local commands.

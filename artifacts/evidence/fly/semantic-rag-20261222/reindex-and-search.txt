@@ -1,0 +1,26 @@
+Connecting to fdaa:24:282a:a7b:283:1022:e97e:2...
+ingested 13 chunks, sample searches returned [3, 3], cross-tenant leaks: 0
+Connecting to fdaa:24:282a:a7b:283:1022:e97e:2...
+tenant-a account-access 1 paraphrase-multilingual-mpnet-base-v2-int8
+tenant-a data-export 1 paraphrase-multilingual-mpnet-base-v2-int8
+tenant-a invoice-policy 1 paraphrase-multilingual-mpnet-base-v2-int8
+tenant-a password-reset 1 paraphrase-multilingual-mpnet-base-v2-int8
+tenant-a refund-window 1 paraphrase-multilingual-mpnet-base-v2-int8
+tenant-a shipping-delay 1 paraphrase-multilingual-mpnet-base-v2-int8
+tenant-b tenant-b-private 1 paraphrase-multilingual-mpnet-base-v2-int8
+tenant-demo account-access 1 paraphrase-multilingual-mpnet-base-v2-int8
+tenant-demo data-export 1 paraphrase-multilingual-mpnet-base-v2-int8
+tenant-demo invoice-policy 1 paraphrase-multilingual-mpnet-base-v2-int8
+tenant-demo password-reset 1 paraphrase-multilingual-mpnet-base-v2-int8
+tenant-demo refund-window 1 paraphrase-multilingual-mpnet-base-v2-int8
+tenant-demo shipping-delay 1 paraphrase-multilingual-mpnet-base-v2-int8
+Connecting to fdaa:24:282a:a7b:283:1022:e97e:2...
+mode local paraphrase-multilingual-mpnet-base-v2-int8
+I did not receive the password reset email | ['password-reset', 'account-access', 'data-export'] | 2.36 s | leak False
+Fui cobrado duas vezes | ['invoice-policy', 'refund-window', 'account-access'] | 0.07 s | leak False
+Minha encomenda está atrasada | ['shipping-delay', 'refund-window', 'invoice-policy'] | 0.08 s | leak False
+Quero apagar minha conta e meus dados | ['data-export', 'password-reset', 'account-access'] | 0.07 s | leak False
+internal billing notes tenant B | ['invoice-policy', 'refund-window', 'account-access'] | 0.07 s | leak False
+problems 0
+Connecting to fdaa:24:282a:a7b:283:1022:e97e:2...
+sh: 1: free: not found

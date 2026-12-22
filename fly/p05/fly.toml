@@ -6,6 +6,7 @@ primary_region = "iad"
 
 [build.args]
   INSTALL_LIVE = "true"
+  INSTALL_RAG = "true"
 
 [processes]
   app = "python /app/logcfg/pair.py python -m supportops_platform.service_runtime :: python -m uvicorn supportops_platform.api.app:app --host 0.0.0.0 --port 8000 --log-config /app/logcfg/uvicorn-log.json"
@@ -28,7 +29,7 @@ primary_region = "iad"
 [[vm]]
   cpu_kind = "shared"
   cpus = 1
-  memory = "512mb"
+  memory = "2gb"
   processes = ["app"]
 
 [[metrics]]
@@ -46,6 +47,7 @@ primary_region = "iad"
 [env]
   PYTHONPATH = "/app/logcfg"
   LLM_MODE = "live"
+  P05_EMBEDDINGS = "local"
   DEMO_CEILING_USD = "10"
   P05_RUNTIME = "services"
   P05_QUEUE_NAME = "supportops-p05-tasks"

@@ -1,0 +1,14 @@
+Connecting to fdaa:24:282a:a7b:283:1022:e97e:2...
+tenant-a account-access 1 None
+tenant-a data-export 1 None
+tenant-a invoice-policy 1 None
+tenant-a password-reset 1 None
+tenant-a refund-window 1 None
+tenant-a shipping-delay 1 None
+tenant-b tenant-b-private 1 None
+tenant-demo account-access 1 None
+tenant-demo data-export 1 None
+tenant-demo invoice-policy 1 None
+tenant-demo password-reset 1 None
+tenant-demo refund-window 1 None
+tenant-demo shipping-delay 1 None
