@@ -1,6 +1,6 @@
 # Authorization package - P05 confirmation run v3
 
-Status: PREPARED, NOT AUTHORIZED. No provider call has been made for v3.
+Status: AUTHORIZED by the owner reply "faz" (2026-12-21). No provider call has been made for v3 until session 1 starts.
 
 ## What is run
 
