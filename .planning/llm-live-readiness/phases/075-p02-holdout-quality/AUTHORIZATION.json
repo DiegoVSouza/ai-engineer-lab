@@ -1,0 +1,22 @@
+{
+  "authorization_id": "p02-holdout-quality-075-v1",
+  "authority": "explicit_user_reply",
+  "project": "p02",
+  "campaign": "p02-holdout-v1",
+  "split": "holdout",
+  "max_attempts": 56,
+  "trials_per_case": 1,
+  "single_use": true,
+  "authorized_paid_spend_usd": "0.00",
+  "owner_total_loss_cap_usd": "5.00",
+  "policy_requests": 310,
+  "independent_review": "WAIVED_BY_OWNER",
+  "holdout_funded": true,
+  "confirmation_funded": false,
+  "owner_reply_date": "2026-12-22",
+  "owner_replies": [
+    "go, e prepara o p01"
+  ],
+  "model": "openai/gpt-oss-20b",
+  "note": "Single-use P02 holdout quality run. The owner's reply 'go, e prepara o p01' answered the package for p02-holdout-v1 (P02 2b593e8, lab d41b8e5); 'go' authorizes this campaign only, 'prepara o p01' asks only for preparation of P01, not a run. invented_number stays a graded case failure, not critical."
+}
