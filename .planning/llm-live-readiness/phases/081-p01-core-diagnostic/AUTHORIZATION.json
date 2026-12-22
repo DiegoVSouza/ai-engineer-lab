@@ -1,0 +1,22 @@
+{
+  "authorization_id": "p01-core-diagnostic-081-v1",
+  "authority": "explicit_user_reply",
+  "project": "p01",
+  "campaign": "p01-diag-v1",
+  "split": "development",
+  "max_attempts": 72,
+  "trials_per_case": 1,
+  "single_use": true,
+  "authorized_paid_spend_usd": "0.00",
+  "owner_total_loss_cap_usd": "5.00",
+  "policy_requests": 1000,
+  "independent_review": "WAIVED_BY_OWNER",
+  "holdout_funded": false,
+  "confirmation_funded": false,
+  "owner_reply_date": "2026-12-22",
+  "owner_replies": [
+    "pode"
+  ],
+  "model": "openai/gpt-oss-20b",
+  "note": "Owner reply to the question whether to run p01-diag-v1 on Groq after 00:21 on 2026-12-23 with at most 72 free calls, save the answers temporarily on the owner's machine, and push the preparation and result commits without the answer text."
+}
