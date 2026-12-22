@@ -1007,6 +1007,21 @@ class AccountTests(unittest.TestCase):
         self.commit_authorization(self.P01_DEV4_AUTH, good)
         self.assertEqual(account._p01_campaigns(), {"p01-dev-v4": 72})
 
+    P01_DEV5_AUTH = ".planning/llm-live-readiness/phases/080-p01-core-dev-candidate-v5/AUTHORIZATION.json"
+
+    def test_p01_core_dev_v5_needs_its_own_authorization(self):
+        account = self.p01_account()
+        blocked = "reviewed_revalidation_scope_required"
+        good = {**self.P01_DEV2_GOOD, "authorization_id": "p01-core-dev-candidate-080-v1", "campaign": "p01-dev-v5"}
+        with self.assertRaisesRegex(AccountBlocked, blocked):
+            self.reserve(account, "p01", campaign="p01-dev-v5")
+        for tweak in ({"max_attempts": 73}, {"split": "holdout"}, {"single_use": False}, {"campaign": "p01-dev-v4"}):
+            self.commit_authorization(self.P01_DEV5_AUTH, {**good, **tweak})
+            with self.assertRaisesRegex(AccountBlocked, blocked):
+                self.reserve(account, "p01", campaign="p01-dev-v5")
+        self.commit_authorization(self.P01_DEV5_AUTH, good)
+        self.assertEqual(account._p01_campaigns(), {"p01-dev-v5": 72})
+
     def test_p01_core_holdout_authorization_does_not_admit_another_campaign(self):
         account = self.p01_account()
         self.commit_authorization(self.P01_HOLDOUT_AUTH, self.P01_HOLDOUT_GOOD)
