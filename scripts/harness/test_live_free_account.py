@@ -625,6 +625,41 @@ class AccountTests(unittest.TestCase):
         with self.assertRaisesRegex(AccountBlocked, "p02_development_allocation_exhausted"):
             account._check_p02_development_capacity(rows, campaign)
 
+    P02_HOLDOUT_AUTH = ".planning/llm-live-readiness/phases/075-p02-holdout-quality/AUTHORIZATION.json"
+    P02_HOLDOUT_GOOD = {
+        "authorization_id": "p02-holdout-quality-075-v1", "authority": "explicit_user_reply", "project": "p02",
+        "campaign": "p02-holdout-v1", "split": "holdout", "max_attempts": 56, "trials_per_case": 1, "single_use": True,
+        "authorized_paid_spend_usd": "0.00", "owner_total_loss_cap_usd": "5.00", "policy_requests": 310,
+        "independent_review": "WAIVED_BY_OWNER", "holdout_funded": True, "confirmation_funded": False,
+    }
+
+    def test_p02_holdout_needs_its_own_single_use_authorization_and_stops_at_56(self):
+        account = self.p02_account()
+        blocked = "protected_p02_allocation"
+        with self.assertRaisesRegex(AccountBlocked, blocked):
+            self.reserve(account, "p02", campaign="p02-holdout-v1")
+        for tweak in ({"max_attempts": 57}, {"split": "development"}, {"holdout_funded": False}, {"single_use": False},
+                      {"confirmation_funded": True}, {"campaign": "p02-dev-v3"}, {"authority": "assistant"}):
+            self.commit_authorization(self.P02_HOLDOUT_AUTH, {**self.P02_HOLDOUT_GOOD, **tweak})
+            with self.assertRaisesRegex(AccountBlocked, blocked):
+                self.reserve(account, "p02", campaign="p02-holdout-v1")
+        self.commit_authorization(self.P02_HOLDOUT_AUTH, self.P02_HOLDOUT_GOOD)
+        self.assertEqual(account._p02_campaigns().get("p02-holdout-v1"), 56)
+        for index in range(56):
+            attempt = self.reserve(account, "p02", case=f"c-{index}", campaign="p02-holdout-v1")
+            account.complete("p02", attempt, input_tokens=80, output_tokens=20)
+            if index % 20 == 19:
+                self.now[0] += 61
+        with self.assertRaisesRegex(AccountBlocked, "operational_allocation_exhausted"):
+            self.reserve(account, "p02", case="c-extra", campaign="p02-holdout-v1")
+
+    def test_p02_holdout_authorization_does_not_admit_a_development_campaign(self):
+        account = self.p02_account()
+        self.commit_authorization(self.P02_HOLDOUT_AUTH, self.P02_HOLDOUT_GOOD)
+        for campaign in ("p02-dev-v2", "p02-holdout-v2"):
+            with self.assertRaisesRegex(AccountBlocked, "protected_p02_allocation"):
+                self.reserve(account, "p02", campaign=campaign)
+
     def test_p02_smoke_is_exactly_four_incremental_calls_after_existing_development_cap(self):
         account = self.p02_account()
         with self.assertRaisesRegex(AccountBlocked, "protected_p02_allocation"):
