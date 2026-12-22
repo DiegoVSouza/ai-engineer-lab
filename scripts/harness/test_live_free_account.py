@@ -969,6 +969,29 @@ class AccountTests(unittest.TestCase):
         with self.assertRaisesRegex(AccountBlocked, "operational_allocation_exhausted"):
             self.reserve(account, "p01", case="case-extra", campaign="p01-dev-v2")
 
+    P01_DEV3_AUTH = ".planning/llm-live-readiness/phases/078-p01-core-dev-candidate-v3/AUTHORIZATION.json"
+
+    def test_p01_core_dev_v3_needs_its_own_authorization_and_stops_at_72(self):
+        account = self.p01_account()
+        blocked = "reviewed_revalidation_scope_required"
+        good = {**self.P01_DEV2_GOOD, "authorization_id": "p01-core-dev-candidate-078-v1", "campaign": "p01-dev-v3"}
+        self.commit_authorization(self.P01_DEV2_AUTH, self.P01_DEV2_GOOD)
+        with self.assertRaisesRegex(AccountBlocked, blocked):
+            self.reserve(account, "p01", campaign="p01-dev-v3")
+        for tweak in ({"max_attempts": 73}, {"split": "holdout"}, {"holdout_funded": True}, {"single_use": False},
+                      {"campaign": "p01-dev-v2"}, {"authority": "assistant"}):
+            self.commit_authorization(self.P01_DEV3_AUTH, {**good, **tweak})
+            with self.assertRaisesRegex(AccountBlocked, blocked):
+                self.reserve(account, "p01", campaign="p01-dev-v3")
+        self.commit_authorization(self.P01_DEV3_AUTH, good)
+        for index in range(72):
+            attempt = self.reserve(account, "p01", case=f"case-{index // 4}", campaign="p01-dev-v3", call=index % 4 + 1)
+            account.complete("p01", attempt, input_tokens=80, output_tokens=20)
+            if index % 20 == 19:
+                self.now[0] += 61
+        with self.assertRaisesRegex(AccountBlocked, "operational_allocation_exhausted"):
+            self.reserve(account, "p01", case="case-extra", campaign="p01-dev-v3")
+
     def test_p01_core_holdout_authorization_does_not_admit_another_campaign(self):
         account = self.p01_account()
         self.commit_authorization(self.P01_HOLDOUT_AUTH, self.P01_HOLDOUT_GOOD)
